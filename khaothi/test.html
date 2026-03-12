@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ thống Đánh giá Năng lực Ngôn ngữ Việt Nam</title>
+    <style>
+        :root { --jlpt-blue: #005bac; --jlpt-light: #e8f1f8; --vlet-teal: #4dbfb2; }
+        body {  background-color: #f4f4f4; margin: 0; padding: 20px; display: flex; justify-content: center;
+  font-family: 'HanNomGothic', serif;
+ }
+        .test-container { width: 850px; background: white; border: 1px solid #ccc; }
+        .header { background: var(--vlet-teal); color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #3a9187; }
+        .title-box { font-size: 1.2rem; font-weight: bold; }
+        .progress-text { font-size: 1rem; }
+        .main-content { padding: 40px; min-height: 400px; }
+        .instruction { font-style: italic; color: #555; margin-bottom: 25px; border-left: 4px solid var(--vlet-teal); padding-left: 10px; }
+        .question-text { font-size: 1.6rem; line-height: 1.5; margin-bottom: 40px; color: #111; text-align: center; }
+        .underline { border-bottom: 2px solid #000; font-weight: bold; padding: 0 3px; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .option-btn { background: var(--jlpt-light); border: 1px solid #c8d6e5; padding: 15px; font-size: 1.1rem; cursor: pointer; border-radius: 30px; transition: 0.2s; text-align: left; padding-left: 25px;   font-family: 'HanNomGothic', serif;}
+        .option-btn:hover { background: #d1e2f0; border-color: var(--jlpt-blue); }
+        .option-btn.selected { background: var(--vlet-teal); color: white; border-color: var(--vlet-teal); }
+        .footer { padding: 20px; background: #f9f9f9; border-top: 1px solid #eee; text-align: right; }
+        .next-btn { background: var(--vlet-teal); color: white; border: none; padding: 12px 50px; font-size: 1rem; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        .next-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .audio-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+        #result-page { display: none; text-align: center; padding: 60px 20px; }
+        .level-result { font-size: 4rem; color: var(--vlet-teal); font-weight: bold; margin: 20px 0; }
+        @font-face {
+  font-family: 'HanNomGothic';
+  src: url('.././Han-NomGothic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+    </style>
+</head>
+<body>
+
+<div class="test-container" id="quiz-window">
+    <div class="header">
+        <div class="title-box">打價格速𫏢能力VLET</div>
+        <div class="progress-text" id="progress">句𠳨 1 / 40</div>
+    </div>
+    
+    <div class="main-content" id="question-content">
+        <div class="instruction" id="inst-text">撰方案棟撝句𠳨</div>
+        <div id="q-area">
+            <div class="question-text" id="q-text">当載与料...</div>
+            <div class="options-grid" id="opt-container"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button class="next-btn" id="next-btn" onclick="handleNext()" disabled>接遶 ▶</button>
+    </div>
+</div>
+
+<div class="test-container" id="result-page">
+    <h2>結果検查</h2>
+    <p>程度𧵑伴𪜀:</p>
+    <div class="level-result" id="final-level">--</div>
+    <p id="level-desc"></p>
+    <button class="next-btn" onclick="location.reload()">試又</button>
+</div>
+
+<script>
+    // 題庫設計：隱含難度係數 (1=最高 V1, 6=最低 V6)
+    const bank = [
+        // 聽力題 (前 10 題範例)
+        // 字形與詞彙 (涵蓋字喃)
+        //từ vựng
+        { q: "字喃<span class='underline'>𡗶</span>固音読𪜀咦?", opts: ["Đất", "Trời", "Người", "Nước"], ans: 1, weight: 1 },
+        { q: "<ruby>撰詞相応𠇍字喃<rt>chọn từ tương ứng chữ nôm</rt></ruby> <span class='underline'>𠫾</span>?", opts: ["đi", "đa", "khứ", "tiến"], ans: 0, weight: 1 },
+        { q: "<ruby>撰詞相応𠇍字喃<rt>chọn từ tương ứng chữ nôm</rt></ruby> <span class='underline'>呐</span>?", opts: ["hát", "nói", "kêu", "lói"], ans: 1, weight: 1 },
+        { q: "<ruby>撰詞相応𠇍字喃<rt>chọn từ tương ứng chữ nôm</rt></ruby> <span class='underline'>符合</span>?", opts: ["phù hợp", "thích hợp", "phú hợp", "trùng hợp"], ans: 0, weight: 1 },
+        { q: "<ruby>撰詞相応𠇍字喃<rt>chọn từ tương ứng chữ nôm</rt></ruby> <span class='underline'>適合</span>?", opts: ["hợp lệ", "thích hợp", "tiến hợp", "thính hợp"], ans: 1, weight: 1 },
+        { q: "<ruby>撰字喃相応𠇍詞<rt>chọn chữ nôm tương ứng từ</rt></ruby> <span class='underline'>Học sinh</span>?", opts: ["学生", "学牲", "学浧", "学員"], ans: 0, weight: 1 },
+        { q: "<ruby>撰字喃相応𠇍詞<rt>chọn chữ nôm tương ứng từ</rt></ruby><span class='underline'>Gia đình</span>.", opts: ["家庭", "佳亭", "加定", "仮定"], ans: 0, weight: 1 },
+        { q: "<ruby>撰字喃相応𠇍詞<rt>chọn chữ nôm tương ứng từ</rt></ruby> <span class='underline'>nói chuyện</span>?", opts: ["呐転", "㐻伝", "呐伝", "呐專"], ans: 2, weight: 1 },
+        { q: "<ruby>撰字喃相応𠇍詞<rt>chọn chữ nôm tương ứng từ</rt></ruby><span class='underline'>bố mẹ</span>.", opts: ["布母", "父母", "爸媽", "甫媽"], ans: 1, weight: 1 },
+        { q: "偀𧘇<span class='underline'>đến</span>河内𠓨年外.", opts: ["搷", "塡", "𦤾", "典"], ans: 2, weight: 1 },
+        { q: "百年中𡎝人咱，<br><span class='underline'>字才字命矯𪜀恄憢。</span><br>𣦆過一局波桑，<br>仍條𥉩𧡊𦓡𤴬疸𢚸。<br><br>中段詩𨑗,<ruby>句劐足固意義近弌𠇍句芇<rt>câu gạch chân có ý nghĩa gần nhất với câu nào</rt></ruby>?", opts: ["𡥵人固体𫢼𢬭完全数分𧵑命。", "人固才常﨤数分喓𠻗(éo le)，不幸。", "才能𧵑𡥵𠊛常空連関𦤾数分。", "人固才常﨤𡗉幸敏(may mắn)中局𠁀。"], ans: 0, weight: 1 },
+        { q: "仁義之挙，要在安民。<br>弔伐之師，莫先去暴。<br>惟，我大越之國，<br>実為文献之邦。<br><br>中段文，㯲『仁義之挙』固義近弌𠇍之？", opts: ["道理仁義", "人仁義", "軍隊仁義", "行動仁義"], ans: 0, weight: 1 },
+        //ngữ pháp
+        { 
+        q: "<ruby>南𠫾学<span class='underline'>和</span>﨤伴明<rt>Nam đi học và gặp bạn Minh.</rt></ruby>。<ruby>二伴共𠓨笠<rt>Hai bạn cùng vào lớp.</rt></ruby>。<br><br><br>詞『和』中句固義咦？", 
+        opts: ["添一行動", "指時間", "指原因", "指坭坉"], 
+        ans: 0, 
+        weight: 5
+        },
+        { 
+        q: "<ruby>蘭𠫾学晚爲𡗶𪫆大<rt>Lan đi học muộn vì trời mưa to</rt></ruby>。<br><br>詞『爲』中句用抵指條咦？", 
+        opts: ["結果", "原因", "坭坉", "𢫘𠁔"], 
+        ans: 1, 
+        weight: 5
+        },
+        { 
+        q: "<ruby>明学䀐茝揇結果𫇐䘹<rt>Minh học chăm chỉ nên kết quả rất tốt.</rt></ruby>。<br><br>句𠳨関係𡧲二𨑶句𪜀咦？", 
+        opts: ["目的", "𢫘𠁔", "條件", "原因–結果"], 
+        ans: 3, 
+        weight: 5
+        },
+        { 
+        q: "𠮩𡗶惵，衆倅𠱊𠫾野外𠓨日明。<br><br>詞『𠮩』中句表示咦？", 
+        opts: ["原因", "條件", "時間", "結果"], 
+        ans: 1, 
+        weight: 5
+        },
+        { q: "<ruby>倅𠫾𪵯<rt>Tôi đi làm</rt></ruby> _____ <ruby>𡗶雨𫇐𡘯<rt>trời mưa rất to</rt></ruby>.", opts: ["為", "仍", "默𠱋", "揇"], ans: 2, weight: 2 },
+        { q: "<ruby>翁𧘇𪜀一家<rt>Ông ấy là một nhà</rt></ruby> _____ <ruby>浮㗂於越南<rt>nổi tiếng ở việt nam</rt></ruby>.", opts: ["搞古", "考古", "開古", "尋古"], ans: 1, weight: 2 },
+        { q: "<ruby>撰句自然弌<rt>chọn câu tự nhiên nhất</rt></ruby>(語法).", opts: ["倅𫇐適読冊歴史。", "倅𫇐適読歴史冊。", "倅読適𫇐冊歴史。", "歴史冊倅適𫇐。"], ans: 0, weight: 2 },
+        { q: "[<ruby>読曉<rt>đọc hiểu</rt></ruby>] '<ruby>河内𪜀首都𧵑越南,城舖㖠固歴史𫇐𥹰𠁀<rt>Hà Nội là thủ đô của Việt Nam  Thành phố này có lịch sử rất lâu đời</rt></ruby>。<ruby>於河内固𡗉湖，公園和区舖古<rt>Ở Hà Nội có nhiều hồ, công viên và khu phố cổ</rt></ruby>。<ruby>𡗉遊客囦外適𦤾低抵尋曉文化越南<rt>Nhiều du khách nước ngoài thích đến đây để tìm hiểu văn hóa Việt Nam</rt></ruby>。<br><br>1.<ruby>河内𪜀咦<rt>hà nội là gì</rt></ruby>?", opts: ["城舖𡮈", "首都𧵑越南", "𪜀一村𡮈", "城舖𠃣人𦤾"], ans: 1, weight: 5,  },
+        { q: "[<ruby>読曉<rt>đọc hiểu</rt></ruby>]<br> '<ruby>歆𫢩𪜀主日揇南空𬆃𠫾学<rt>Hôm nay là chủ nhật nên Nam không phải đi học</rt></ruby>。<ruby>𣇙灲，南跩𬁄和咹灲𠇍家庭<rt>Buổi sáng, Nam dậy sớm và ăn sáng với gia đình</rt></ruby>。<ruby>𡢐𪦆，南拱母𠫾𫥧𢄂𧷸𬃻𣘃和蒌<rt>Sau đó, Nam cùng mẹ đi ra chợ mua trái cây và rau</rt></ruby>。<ruby>𨑗塘𠫾，南𧡊𡗉人当𠫾步和習体育<rt>Trên đường đi, Nam thấy nhiều người đang đi bộ và tập thể dục</rt></ruby>。<ruby>南感𧡊𫇐𢝙爲得𠫾拱母<rt>Nam cảm thấy rất vui vì được đi cùng mẹ</rt></ruby>。<ruby>𣇙𫠧，南於家読冊和𨔈𠇍俺𡛔<rt> Buổi chiều, Nam ở nhà đọc sách và chơi với em gái</rt></ruby>。<br><br>1.<ruby>南𪵯咦𠓨𣇙𫠧<rt>Nam làm gì vào buổi chiều</rt></ruby>?", opts: ["南𠫾学𠇍伴。", "南読冊和𨔈𠇍俺𡛔。", "南𠫾𢄂𠇍母。", "南𠫾習体育外塘。"], ans: 1, weight: 6,  }
+    //V2
+    ];
+
+    let currentIdx = 0;
+    let userAnswers = [];
+    let selectedIdx = null;
+
+    function loadQuestion() {
+        selectedIdx = null;
+        document.getElementById('next-btn').disabled = true;
+        const q = bank[currentIdx];
+        
+        document.getElementById('progress').innerText = `句𠳨 ${currentIdx + 1} / ${bank.length}`;
+        document.getElementById('q-text').innerHTML = q.q;
+        
+        const container = document.getElementById('opt-container');
+        container.innerHTML = '';
+        q.opts.forEach((opt, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = `${i + 1}. ${opt}`;
+            btn.onclick = () => {
+                selectedIdx = i;
+                document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                document.getElementById('next-btn').disabled = false;
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function handleNext() {
+        userAnswers.push({
+            isCorrect: selectedIdx === bank[currentIdx].ans,
+            weight: bank[currentIdx].weight
+        });
+
+        currentIdx++;
+        if (currentIdx < bank.length) {
+            loadQuestion();
+        } else {
+            calculateLevel();
+        }
+    }
+
+    function calculateLevel() {
+        let totalScore = 0;
+        let earnedPoints = 0;
+        
+        // 權重計分法：難度越高(weight越小)，權重越大
+        userAnswers.forEach(ans => {
+            let power = (7 - ans.weight); // V1=6分, V6=1分
+            if (ans.isCorrect) earnedPoints += power;
+            totalScore += power;
+        });
+
+        const ratio = earnedPoints / totalScore;
+        let level = "V6";
+        let desc = "伴固体曉仍句弌定単簡。";
+
+        if (ratio > 0.9) {
+            level = "V1";
+            desc = "Bạn có khả năng hiểu các văn bản chuyên sâu, cổ văn và thuật ngữ Hán Việt phức tạp.";
+        } else if (ratio > 0.75) {
+            level = "V2";
+            desc = "Bạn có thể đọc hiểu tốt các văn bản hành chính và tài liệu chuyên môn.";
+        } else if (ratio > 0.6) {
+            level = "V3";
+            desc = "Bạn giao tiếp tự tin trong công việc và hiểu được các bản tin thời sự.";
+        } else if (ratio > 0.4) {
+            level = "V4";
+            desc = "Bạn có thể hiểu các tình huống hằng ngày và ngữ pháp cơ bản.";
+        } else if (ratio > 0.2) {
+            level = "V5";
+            desc = "Bạn biết cách sử dụng các từ vựng thông dụng và cấu trúc câu đơn giản.";
+        }
+
+        document.getElementById('quiz-window').style.display = 'none';
+        document.getElementById('result-page').style.display = 'block';
+        document.getElementById('final-level').innerText = level;
+        document.getElementById('level-desc').innerText = desc;
+    }
+
+    loadQuestion();
+</script>
+</body>
+</html>

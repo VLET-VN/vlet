@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi-vn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT 官方成績查詢系統</title>
+    <style>
+        :root {
+            --jlpt-red: #d32f2f;
+            --navy-blue: #002b5e; 
+            --gold: #d4af37;
+            --silver-gradient: linear-gradient(to bottom, #ffffff 0%, #e0e0e0 50%, #bcbcbc 100%);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Container chính */
+        .main-wrapper {
+            width: 800px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; align-items: center;
+            padding-bottom: 50px;
+        }
+
+        /* Header Navigation */
+        .top-nav { width: 100%; text-align: center; margin-bottom: 30px; }
+        .navy-box {
+            width: 90%; margin: 20px auto; padding: 15px;
+            background-color: #0063d4; border: 4px solid #00253d;
+            color: white; text-align: center;
+        }
+
+        /* Form tìm kiếm */
+        .search-form { width: 500px; margin: 50px auto; }
+        .input-group { display: flex; align-items: center; margin-bottom: 20px; }
+        .input-label { width: 180px; font-weight: bold; color: var(--navy-blue); text-align: right; padding-right: 15px; }
+        .input-field { flex: 1; padding: 10px; border: 2px solid #ccc; border-radius: 4px; }
+
+        /* Nút bấm style JLPT */
+        .btn-container { display: flex; justify-content: center; gap: 20px; margin-top: 40px; }
+        .btn-silver {
+            background: var(--silver-gradient); color: #333;
+            border: 1px solid #999; padding: 10px 30px;
+            font-size: 16px; font-weight: bold; border-radius: 4px;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center;
+            min-width: 160px;
+        }
+        .btn-gold {
+            background: linear-gradient(to bottom, #f7d08a, #d4af37);
+            border: 1px solid #aa891c;
+        }
+        .btn-silver span { font-size: 11px; font-weight: normal; }
+
+        /* Bảng điểm chi tiết */
+        #resultCard { display: none; width: 90%; margin-top: 20px; }
+        .exam-info-header {
+            text-align: center; margin-bottom: 30px; 
+            border-bottom: 2px solid #333; padding-bottom: 10px;
+        }
+        .info-box { display: flex; align-items: center; margin-bottom: 10px; }
+        .info-label { width: 150px; font-weight: bold; }
+        .info-value { flex: 1; border: 2px solid black; padding: 10px; text-align: center; font-weight: bold; }
+        
+        .score-table { width: 100%; border-collapse: collapse; border: 3px solid black; }
+        .score-table th, .score-table td { border: 1px solid black; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <div class="top-nav">
+            <div class="navy-box">
+                <div style="font-size: 24px; font-weight: bold;">Hệ thống Tra cứu Kết quả Năng lực Ngôn ngữ</div>
+                <div style="font-size: 14px; letter-spacing: 2px;">LANGUAGE KNOWLEDGE SEARCH SYSTEM</div>
+            </div>
+        </div>
+
+        <div id="searchUI" class="search-form">
+            <div class="input-group">
+                <div class="input-label">Họ Tên / Name:</div>
+                <input type="text" id="inputName" class="input-field" placeholder="Ví dụ: WANG XIAO MING">
+            </div>
+            <div class="input-group">
+                <div class="input-label">Mã số / No.:</div>
+                <input type="text" id="inputNo" class="input-field" placeholder="Nhập số báo danh">
+            </div>
+            <button class="btn-silver" onclick="handleSearch()" style="margin: 0 auto;">
+                查詢結果 / SEARCH
+            </button>
+        </div>
+
+        <div id="resultCard">
+            <div class="exam-info-header">
+                <div style="font-size: 22px; font-weight: bold; color: var(--navy-blue);" id="resExamName">
+                    2025年 第2回 日本語能力試験 (JLPT)
+                </div>
+                <div style="font-size: 16px; color: #555; margin-top: 5px;" id="resExamDate">
+                    Thời gian: Tháng 12 năm 2025 (December 2025)
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">レベル<br>Level</div>
+                <div class="info-value" style="font-size: 24px;" id="resLevel">--</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">受験番号<br>Registration No.</div>
+                <div class="info-value" id="resNo">--</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">試験結果<br>Result</div>
+                <div class="info-value" style="color: var(--jlpt-red); font-size: 24px;">合格 / PASSED</div>
+            </div>
+
+            <table class="score-table" style="margin-top: 20px;">
+                <tr style="background: #f9f9f9;">
+                    <th>得点区分別得点<br>Scores by Section</th>
+                    <th style="width: 25%;">総合得点<br>Total Score</th>
+                </tr>
+                <tr>
+                    <td style="padding: 0;">
+                        <div style="display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee;">
+                            <span>Language Knowledge</span> <strong id="s1">--</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee;">
+                            <span>Reading</span> <strong id="s2">--</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding: 10px;">
+                            <span>Listening</span> <strong id="s3">--</strong>
+                        </div>
+                    </td>
+                    <td style="text-align: center; font-size: 30px; font-weight: bold;">
+                        <span id="totalScore">--</span> <span style="font-size: 14px;">/ 180</span>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="btn-container">
+                <button class="btn-silver btn-gold" onclick="alert('Đang tạo chứng chỉ PDF cho ' + currentStudent.name)">
+                    領取證書
+                    <span>GET CERTIFICATE</span>
+                </button>
+                <button class="btn-silver" onclick="location.reload()">
+                    返回查詢
+                    <span>BACK / 戻る</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DỮ LIỆU LƯU TRỮ LỚN (Bạn có thể thêm hàng nghìn dòng vào đây)
+        const examData = [
+            {
+                name: "WANG XIAO MING",
+                no: "25A12345",
+                level: "N3",
+                examName: "2025年 第2回 日本語能力試験",
+                date: "Tháng 12 / 2025",
+                scores: ["42/60", "45/60", "48/60"],
+                total: 135
+            },
+            {
+                name: "HA THANH HOA",
+                no: "25B67890",
+                level: "N2",
+                examName: "2025年 第1回 日本語能力試験",
+                date: "Tháng 07 / 2025",
+                scores: ["35/60", "40/60", "42/60"],
+                total: 117
+            }
+        ];
+
+        let currentStudent = null;
+
+        function handleSearch() {
+            const inputName = document.getElementById('inputName').value.trim().toUpperCase();
+            const inputNo = document.getElementById('inputNo').value.trim();
+
+            // Tìm kiếm trong "Cơ sở dữ liệu"
+            const result = examData.find(s => s.name === inputName && s.no === inputNo);
+
+            if (result) {
+                currentStudent = result;
+                // Đổ dữ liệu vào giao diện
+                document.getElementById('resExamName').innerText = result.examName;
+                document.getElementById('resExamDate').innerText = "Thời gian: " + result.date;
+                document.getElementById('resLevel').innerText = result.level;
+                document.getElementById('resNo').innerText = result.no;
+                document.getElementById('s1').innerText = result.scores[0];
+                document.getElementById('s2').innerText = result.scores[1];
+                document.getElementById('s3').innerText = result.scores[2];
+                document.getElementById('totalScore').innerText = result.total;
+
+                // Chuyển màn hình
+                document.getElementById('searchUI').style.display = 'none';
+                document.getElementById('resultCard').style.display = 'block';
+            } else {
+                alert("Không tìm thấy dữ liệu! Vui lòng kiểm tra lại Họ tên và Số báo danh.");
+            }
+        }
+    </script>
+</body>
+</html>

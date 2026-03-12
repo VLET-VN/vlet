@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>期試打價能力㗂越</title>
+      <link rel="stylesheet" href="../style.css" />
+    <style>/* 容器：確保左右兩欄並排 */
+.main-content-wrapper {
+    display: flex;
+    max-width: 960px;
+    margin: 20px auto;
+    gap: 30px;
+}
+
+/* --- 側邊欄樣式 --- */
+/* 側邊欄容器 */
+.inner-sidebar {
+    flex: 0 0 260px; /* 固定 300px，不放大也不縮小 */
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+}
+/* --- 選單區 (斜紋背景 + 紅圖示) --- */
+.side-menu {
+  font-family: 'HanNomGothic', serif;
+    list-style: none;
+    padding: 0;
+    font-weight: 400;
+    margin: 0;
+}
+
+.side-menu li {
+    border-top: 1px solid #ddd;
+}
+
+.side-menu a {
+    display: block;
+    padding: 15px 15px 15px 40px;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    /* 極淺斜紋背景 */
+    background: repeating-linear-gradient(
+        45deg,
+        #fcfcfc,
+        #fcfcfc 4px,
+        #ffffff 4px,
+        #ffffff 8px
+    );
+}
+.header-title{
+    color: #002403;
+}
+
+rt {
+            font-size: 0.55em;
+            color: #666;
+            line-height: 1.0;
+        }
+.article-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+.article-content {
+            border-radius: 8px;
+        }
+        .page-article {
+
+            font-family: 'HanNomGothic', serif;
+        }
+.side-menu a::before {
+    content: '▶';
+    position: absolute;
+    left: 15px;
+    color: #e6002d;
+    font-size: 12px;
+}
+
+.side-menu a:hover {
+    background: #f0f0f0;
+}
+.side-menu a.active-item {
+    background: #f0f0f0 !important; /* 強制常駐背景色 */
+    font-weight: bold;              /* 增加粗體區隔 */
+}
+/* --- 考試日期區 (底部區塊) --- */
+.exam-date-box {
+  margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.exam-header {
+    background: #0051e6;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    padding-top: 14px;
+    padding-bottom: 8px;
+    font-weight: bold;
+    /* 這裡也可以加斜紋 */
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0, rgba(255,255,255,0.1) 2px, transparent 2px, transparent 4px);
+}
+
+.exam-body {
+    padding: 15px;
+    font-size: 14px;
+}
+
+.exam-body p { margin: 8px 0; }
+.exam-body strong { color: #007fe6; font-size: 16px; }
+
+.exam-footer {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    font-size: 12px;
+    color: #666;
+}
+/* 頂部 01 區塊 */
+.page-title-badge {
+    border: 1px solid #ddd;
+    border-bottom: none;
+    padding: 15px;
+    position: relative;
+    border-radius: 8px 8px 0 0; /* 上方圓角 */
+}
+        .faq-item {
+            margin-bottom: 40px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        .question-row {
+            display: flex;
+            align-items: flex-start;
+        }
+        .q-icon {
+            background-color: #2b71c0;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-family: Arial, sans-serif;
+        }
+        .question-text {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        .answer-text {
+            padding-left: 45px;
+            text-align: justify;
+        }
+.section-header {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffffff 0%, #f7f7f7 100%);
+            border: 1px solid #dcdcdc;
+            padding: 8px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+.red-dots {
+            display: grid;
+            grid-template-columns: repeat(2, 6px);
+            grid-gap: 3px;
+            margin-right: 12px;
+        }
+.dot {
+            width: 6px;
+            height: 6px;
+            background-color: #006be6; /* JLPT 專屬紅色 */
+        }
+.page-title-badge .num {
+    background-color: #1e73be; /* 桃紅色圓圈 */
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 50% 50% 50% 0;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* 橘色漸層橫條 */
+.orange-bar {
+    height: 8px;
+    background: linear-gradient(90deg, #ff9900 0%, #ff9900 50%, transparent 100%);
+    margin-top: 10px;
+}
+
+/* 選單清單 */
+.side-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+}
+.highlight-text {
+            font-weight: 600;
+        }
+.side-menu li {
+    border: 1px solid #ddd; /* 灰色線條 */
+    margin-bottom: -1px; /* 防止雙線條 */
+    background: #fdfdfd;
+}
+
+.side-menu li:last-child {
+    border-radius: 0 0 8px 8px; /* 下方圓角 */
+}
+
+.side-menu a {
+    display: block;
+    padding: 15px 10px 15px 35px; /* 為圖示留空間 */
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    /* 斜紋背景效果 */
+    background-image: repeating-linear-gradient(
+        45deg,
+        #f9f9f9,
+        #f9f9f9 5px,
+        
+        #ffffff 5px,
+        #ffffff 10px
+    );
+    
+}
+.side-menu a:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* 紅色播放圖示 */
+.side-menu a::before {
+    content: '▶';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1e73be;
+    font-size: 12px;
+}
+.link-text {
+            color: var(--link-blue);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+/* 滑鼠經過效果 */
+.side-menu a:hover {
+    background-image: none;
+    background-color: #f0f0f0;
+}
+/* 照片限制：確保側邊欄圖片不會爆開 */
+.sidebar-image-box img {
+    width: 100%;    /* 寬度百分之百跟隨側邊欄 */
+    max-width: 280px; 
+    height: auto;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+}
+
+.page-title-badge {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-top: 5px solid #1e73be; /* 頂部紅條 */
+}
+
+/* --- 右側內容樣式 --- */
+.page-article {
+    min-width: 0; /* 防止 Flex 子元素溢出 */
+    flex-grow: 1; /* 自動填滿剩餘空間 */
+}
+
+.article-header img {
+    /* 圓角設定，數值越大越圓 */
+    border-radius: 5px; 
+    
+    /* 灰色線條：實線、1像素寬、顏色為中灰色 */
+    border: 1px solid #ccc; 
+    
+    /* 確保圖片適應容器 */
+    max-width: 100%;
+    height: auto;
+    display: block; /* 消除圖片下方微小間隙 */
+}
+
+.grid-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 兩欄並排 */
+    gap: 40px 20px; /* 上下與左右間距 */
+}
+
+.info-block h3 {
+    color: #005599;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 5px;
+    font-size: 16px;
+}</style>
+</head>
+<body>
+<header class="jlpt-header">
+<div class="header-top">
+  <a href="../index.html">
+    <div class="row-logo">
+      <img src="../pik/vlet.png" alt="JLPT Logo" class="main-logo">
+    </div>
+     </a>
+    <div class="row-utils">
+      <div class="lang-links">
+      <span class="divider">|</span>
+      <a href="#">English</a>
+      <span class="divider">|</span>
+      <a href="../index.html">字喃繁体</a>
+      <span class="divider">|</span>
+      <a href="#">繁體中文</a>
+    </div>
+      <div class="search-controls">
+        | <a href="../index.html">HOME</a> | 
+        <div class="search-box">
+          <input type="text" placeholder="Google 提供">
+          <button class="search-btn">尋斂</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-grid">
+    <a href="VLET.html" class="nav-item" ><ruby>期試打價能力㗂越𪜀咦<rt  >Kỳ thi đánh giá năng lực tiếng việt là gì</rt></ruby></a>
+    <a href="TT.html" class="nav-item"><ruby>実施期試和通報結果<rt>Thực thi kỳ thi và thông báo kết quả</rt></ruby></a>
+    <a href="QQ.html" class="nav-item"><ruby>規程手続預試<rt>Quy trình thủ tục dự thi</rt></ruby></a>
+    <a href="#" class="nav-item"><ruby>参預直線<rt>Tham dự trực tuyến</rt></ruby></a>
+    <a href="SV.html" class="nav-item"><ruby>向引撝冊和材料<rt>Hướng dẫn về sách và tài liệu</rt></ruby></a>
+    <a href="kithi.html" class="nav-item"><ruby>発行証紙期試<rt>Phát hành chứng chỉ kỳ thi</rt></ruby></a>
+    <a href="solieu.html" class="nav-item"><ruby>数料統計<rt>Số liệu thống kê</rt></ruby></a>
+    <a href="cauhoi.html" class="nav-item" style="  background: #1e73be; color: white;"><ruby>句𠳨常﨤<rt style="color: white;">Câu hỏi thường gắp</rt></ruby></a>
+  </nav>
+</header>
+<div class="main-content-wrapper">
+    <aside class="inner-sidebar">
+        <div class="page-title-badge">
+            <span class="num">08</span>
+            <div class="title-text">
+                <ruby>句𠳨常﨤<rt>Câu hỏi thường gắp</rt></ruby>
+            </div>
+            <div class="orange-bar"></div>
+        </div>
+
+        <ul class="side-menu">
+            <li><a href="cauhoi.html" class="active-item"><ruby>句𠳨常﨤<rt>Câu hỏi thường gắp</rt></ruby></a></li>
+            <li><a href="cauhoi2.html" ><ruby>連係衆倅<rt>liên hệ chúng tôi</rt></a></li>
+        </ul>
+
+        <div class="exam-date-box">
+        <div class="exam-header" >
+            <ruby>連絡班組職<rt style="color: white;">liên lạc ban tổ chức</rt></ruby>
+        </div>
+        <div class="exam-body">
+            <p>TEL：03-688-019</p>
+            <p>Mail：vletbantochuc@vlpt.vn</p>
+            <div class="exam-footer" style="font-family: 'HanNomGothic', serif; font-size: 13px;">
+                <p>・𪵯役𠓨9:00-18:00次二𦤾次六行旬(外除仍日礼)</p>
+            </div>
+        </div>
+    </div>
+    </aside>
+    <article class="page-article">
+      <div class="article-header">
+              <img src="../pik/u3.png"  style="width: 100%; height: auto;">
+      </div>
+<div class="article-content" style="color: #4e4e4e;">
+    <div class="section-header">
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>通信衆撝期試<rt>Thông tin chung về kỳ thi</rt>
+        </div>
+        
+    </div>
+
+    <div class="container">
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                VLET <ruby>𪜀<rt>là</rt></ruby><ruby>咦<rt>gì</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            VLET [Vietnamese Language Evaluation Test] <ruby>𪜀<rt>là</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>打<rt>đánh</rt></ruby><ruby>價<rt>giá</rt></ruby><ruby>能<rt>năng</rt></ruby><ruby>力<rt>lực</rt></ruby><ruby>㗂<rt>tiếng</rt></ruby><ruby>越<rt>Việt</rt></ruby><ruby>𧶄<rt>dành</rt></ruby><ruby>渚<rt>cho</rt></ruby><ruby>人<rt>người</rt></ruby><ruby>学<rt>học</rt></ruby><ruby>㗂<rt>tiếng</rt></ruby><ruby>越<rt>Việt</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                <ruby>目<rt>Mục</rt></ruby><ruby> đích<rt>đích</rt></ruby><ruby>𧵑<rt>của</rt></ruby> VLET <ruby>𪜀<rt>là</rt></ruby><ruby>咦<rt>gì</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>期<rt>Kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>𥄮<rt>nhằm</rt></ruby><ruby>打<rt>đánh</rt></ruby><ruby>價<rt>giá</rt></ruby><ruby>可<rt>khả</rt></ruby><ruby>能<rt>năng</rt></ruby><ruby>使<rt>sử</rt></ruby><ruby>用<rt>dụng</rt></ruby><ruby>㗂<rt>tiếng</rt></ruby><ruby>越<rt>Việt</rt></ruby><ruby>中<rt>trong</rt></ruby><ruby>学<rt>học</rt></ruby><ruby>習<rt>tập</rt></ruby>， <ruby>工<rt>công</rt></ruby><ruby>役<rt>việc</rt></ruby><ruby>和<rt>và</rt></ruby><ruby>交<rt>giao</rt></ruby><ruby>接<rt>tiếp</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                <ruby>俟<rt>Ai</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>加<rt>gia</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby> VLET?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>不<rt>Bất</rt></ruby><ruby>其<rt>kỳ</rt></ruby><ruby>俟<rt>ai</rt></ruby><ruby>悶<rt>muốn</rt></ruby><ruby>打<rt>đánh</rt></ruby><ruby>價<rt>giá</rt></ruby><ruby>能<rt>năng</rt></ruby><ruby>力<rt>lực</rt></ruby><ruby>㗂<rt>tiếng</rt></ruby><ruby>越<rt>Việt</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>𨉟<rt>mình</rt></ruby><ruby>賙<rt>đều</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>加<rt>gia</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                VLET <ruby>固<rt>có</rt></ruby><ruby>包<rt>bao</rt></ruby><ruby>𡗉<rt>nhiêu</rt></ruby><ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>期<rt>Kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>𢺺<rt>chia</rt></ruby><ruby>成<rt>thành</rt></ruby><ruby>𡗉<rt>nhiêu</rt></ruby><ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby><ruby>抵<rt>để</rt></ruby><ruby>符<rt>phù</rt></ruby><ruby>合<rt>hợp</rt></ruby><ruby>𠇍<rt>với</rt></ruby><ruby>程<rt>trình</rt></ruby><ruby>度<rt>độ</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>人<rt>người</rt></ruby><ruby>学<rt>học</rt></ruby>。
+        </div>
+    </div>
+
+</div>
+<div class="article-content" style="color: #4e4e4e;">
+    <div class="section-header">
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>登記期試<rt>Đăng ký kỳ thi</rt>
+        </div>
+        
+    </div>
+</div>
+ <div class="container">
+<div class="faq-item" style="padding-top: 30px;">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                6. <ruby>𪵯<rt>Làm</rt></ruby><ruby>勢<rt>thế</rt></ruby><ruby>芾<rt>nào</rt></ruby><ruby>抵<rt>để</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>試<rt>Thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby><ruby>𨑗<rt>trên</rt></ruby><ruby>張<rt>trang</rt></ruby> web <ruby>正<rt>chính</rt></ruby><ruby>式<rt>thức</rt></ruby><ruby>𧵑<rt>của</rt></ruby> VLET。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                7. <ruby>欺<rt>Khi</rt></ruby><ruby>芾<rt>nào</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>時<rt>Thời</rt></ruby><ruby>間<rt>gian</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>常<rt>thường</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>𢲫<rt>mở</rt></ruby><ruby>𠓀<rt>trước</rt></ruby><ruby>日<rt>ngày</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>𠄽<rt>năm</rt></ruby><ruby>旬<rt>tuần</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                8. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>於<rt>ở</rt></ruby><ruby>叨<rt>đâu</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>試<rt>Thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>撰<rt>chọn</rt></ruby><ruby>地<rt>địa</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>在<rt>tại</rt></ruby><ruby>各<rt>các</rt></ruby><ruby>中<rt>trung</rt></ruby><ruby>心<rt>tâm</rt></ruby><ruby>考<rt>khảo</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>指<rt>chỉ</rt></ruby><ruby>定<rt>định</rt></ruby><ruby>或<rt>hoặc</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>在<rt>tại</rt></ruby><ruby>家<rt>gia</rt></ruby><ruby>通<rt>thông</rt></ruby><ruby>過<rt>qua</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                9. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>𫢼<rt>thay</rt></ruby><ruby>𢬭<rt>đổi</rt></ruby><ruby>地<rt>địa</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>𡢐<rt>sau</rt></ruby><ruby>欺<rt>khi</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>中<rt>Trong</rt></ruby><ruby>一<rt>một</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>場<rt>trường</rt></ruby><ruby>合<rt>hợp</rt></ruby>， <ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>要<rt>yêu</rt></ruby><ruby>求<rt>cầu</rt></ruby><ruby>𫢼<rt>thay</rt></ruby><ruby>𢬭<rt>đổi</rt></ruby><ruby>地<rt>địa</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>試<rt>thi</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                10. <ruby>費<rt>Lệ phí</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>𪜀<rt>là</rt></ruby><ruby>包<rt>bao</rt></ruby><ruby>𡗉<rt>nhiêu</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>例<rt>Lệ</rt></ruby><ruby>費<rt>phí</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>附<rt>phụ</rt></ruby><ruby>属<rt>thuộc</rt></ruby><ruby>𠓨<rt>vào</rt></ruby><ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby><ruby>和<rt>và</rt></ruby><ruby>地<rt>địa</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>試<rt>thi</rt></ruby>。
+        </div>
+    </div>
+
+</div>
+<div class="article-content" style="color: #4e4e4e;">
+    <div class="section-header">
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>形式和内容期試<rt>Hình thức và nội dung kỳ thi</rt>
+        </div>
+        
+    </div>
+</div>
+<div class="container">
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                11. <ruby>期<rt>Kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby> VLET <ruby>𪞍<rt>gồm</rt></ruby><ruby>仍<rt>những</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>芾<rt>nào</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>期<rt>Kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>常<rt>thường</rt></ruby><ruby>包<rt>bao</rt></ruby><ruby>𪞍<rt>gồm</rt></ruby><ruby>各<rt>các</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>如<rt>như</rt></ruby><ruby>読<rt>đọc</rt></ruby>, <ruby>𦖑<rt>nghe</rt></ruby>, <ruby>詞<rt>từ</rt></ruby><ruby>彙<rt>vựng</rt></ruby><ruby>和<rt>và</rt></ruby><ruby>語<rt>ngữ</rt></ruby><ruby>法<rt>pháp</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                12. <ruby>時<rt>Thời</rt></ruby><ruby>間<rt>gian</rt></ruby><ruby>𪵯<rt>làm</rt></ruby><ruby>俳<rt>bài</rt></ruby><ruby>𪜀<rt>là</rt></ruby><ruby>包<rt>bao</rt></ruby><ruby>𥹰<rt>lâu</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>時<rt>Thời</rt></ruby><ruby>間<rt>gian</rt></ruby><ruby>𪵯<rt>làm</rt></ruby><ruby>俳<rt>bài</rt></ruby><ruby>恪<rt>khác</rt></ruby><ruby>憢<rt>nhau</rt></ruby><ruby>隨<rt>tùy</rt></ruby><ruby>遶<rt>theo</rt></ruby><ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                13. <ruby>其<rt>Kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>呐<rt>nói</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>空<rt>Không</rt></ruby>, <ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>空<rt>không</rt></ruby><ruby>包<rt>bao</rt></ruby><ruby>𪞍<rt>gồm</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>検<rt>kiểm</rt></ruby><ruby>查<rt>tra</rt></ruby><ruby>技<rt>kỹ</rt></ruby><ruby>能<rt>năng</rt></ruby><ruby>呐<rt>nói</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                14. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            VLET <ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>組<rt>tổ</rt></ruby><ruby>職<rt>chức</rt></ruby><ruby>𨑜<rt>dưới</rt></ruby><ruby>形<rt>hình</rt></ruby><ruby>式<rt>thức</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby><ruby>或<rt>hoặc</rt></ruby><ruby>在<rt>tại</rt></ruby><ruby>中<rt>trung</rt></ruby><ruby>心<rt>tâm</rt></ruby><ruby>考<rt>khảo</rt></ruby><ruby>試<rt>thí</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                15. <ruby>固<rt>Có</rt></ruby><ruby>使<rt>sử</rt></ruby><ruby>用<rt>dụng</rt></ruby><ruby>字<rt>Chữ</rt></ruby><ruby>喃<rt>Nôm</rt></ruby><ruby>中<rt>trong</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>固<rt>Có</rt></ruby>,<ruby>見<rt>Kiến</rt></ruby><ruby>識<rt>thức</rt></ruby><ruby>撝<rt>về</rt></ruby><ruby>字<rt>Chữ</rt></ruby><ruby>喃<rt>Nôm</rt></ruby><ruby>𪜀<rt>là</rt></ruby><ruby>一<rt>một</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>関<rt>quan</rt></ruby><ruby>重<rt>trọng</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby> VLET， <ruby>和<rt>và</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>出<rt>xuất</rt></ruby><ruby>現<rt>hiện</rt></ruby><ruby>中<rt>trong</rt></ruby><ruby>𡗉<rt>nhiêu</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>俳<rt>bài</rt></ruby><ruby>試<rt>thi</rt></ruby>。
+        </div>
+    </div>
+
+</div>
+<div class="article-content" style="color: #4e4e4e;">
+    <div class="section-header">
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>日試和地点試<rt>Ngày thi và địa điểm thi</rt>
+        </div>
+        
+    </div>
+</div>
+<div class="container">
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                16. <ruby>期<rt>Kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>組<rt>tổ</rt></ruby><ruby>職<rt>chức</rt></ruby><ruby>包<rt>bao</rt></ruby><ruby>饒<rt>nhiêu</rt></ruby><ruby>路<rt>lần</rt></ruby><ruby>每<rt>mỗi</rt></ruby><ruby>年<rt>năm</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            VLET <ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>組<rt>tổ</rt></ruby><ruby>職<rt>chức</rt></ruby><ruby>𡗉<rt>nhiều</rt></ruby><ruby>𠞺<rt>lần</rt></ruby><ruby>中<rt>trong</rt></ruby><ruby>年<rt>năm</rt></ruby>, <ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>接<rt>tiếp</rt></ruby><ruby>在<rt>tại</rt></ruby><ruby>地<rt>địa</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>固<rt>có</rt></ruby> 2 <ruby>𠞺<rt>lần</rt></ruby><ruby>一<rt>một</rt></ruby><ruby>年<rt>năm</rt></ruby>, <ruby>試<rt>thi</rt></ruby><ruby>𨑗<rt>trên</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>不<rt>bất</rt></ruby><ruby>其<rt>kỳ</rt></ruby><ruby>𣅶<rt>lúc</rt></ruby><ruby>芇<rt>nào</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>監<rt>giám</rt></ruby><ruby>視<rt>sát</rt></ruby><ruby>𨑗<rt>trên</rt></ruby><ruby>𦀴<rt>mạng</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                17. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>於<rt>ở</rt></ruby><ruby>囦<rt>ngoài</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>固<rt>Có</rt></ruby>， <ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>組<rt>tổ</rt></ruby><ruby>職<rt>chức</rt></ruby><ruby>在<rt>tại</rt></ruby><ruby>各<rt>các</rt></ruby><ruby>中<rt>trung</rt></ruby><ruby>心<rt>tâm</rt></ruby><ruby>考<rt>khảo</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>於<rt>ở</rt></ruby><ruby>𡗉<rt>nhiều</rt></ruby><ruby>国<rt>quốc</rt></ruby><ruby>家<rt>gia</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                18. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby><ruby>自<rt>tại</rt></ruby><ruby>家<rt>gia</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>中<rt>Trong</rt></ruby><ruby>場<rt>trường</rt></ruby><ruby>合<rt>hợp</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby>， <ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>加<rt>gia</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>自<rt>từ</rt></ruby><ruby>賒<rt>xa</rt></ruby><ruby>𠇍<rt>với</rt></ruby><ruby>系<rt>hệ</rt></ruby><ruby>統<rt>thống</rt></ruby><ruby>監<rt>giám</rt></ruby><ruby>察<rt>sát</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                19. <ruby>勤<rt>Cần</rt></ruby><ruby>𫼳<rt>mang</rt></ruby><ruby>遶<rt>theo</rt></ruby><ruby>咦<rt>gì</rt></ruby><ruby>欺<rt>khi</rt></ruby><ruby>𠫾<rt>đi</rt></ruby><ruby>試<rt>thi</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>試<rt>Thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>勤<rt>cần</rt></ruby><ruby>𫼳<rt>mang</rt></ruby><ruby>遶<rt>theo</rt></ruby><ruby>紙<rt>giấy</rt></ruby><ruby>詞<rt>tờ</rt></ruby><ruby>隨<rt>tùy</rt></ruby><ruby>身<rt>thân</rt></ruby><ruby>合<rt>hợp</rt></ruby><ruby>例<rt>lệ</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                20. <ruby>裊<rt>Nếu</rt></ruby><ruby>𦤾<rt>đến</rt></ruby><ruby>晚<rt>muộn</rt></ruby><ruby>𬀦<rt>thì</rt></ruby><ruby>吵<rt>sao</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>試<rt>Thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>𦤾<rt>đến</rt></ruby><ruby>晚<rt>muộn</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>空<rt>không</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>法<rt>phép</rt></ruby><ruby>𠓨<rt>vào</rt></ruby><ruby>房<rt>phòng</rt></ruby><ruby>試<rt>thi</rt></ruby>。
+        </div>
+    </div>
+
+</div>
+<div class="article-content" style="color: #4e4e4e;">
+    <div class="section-header">
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>結果和証紙<rt>Kết quả và chứng chỉ</rt>
+        </div>
+        
+    </div>
+</div>
+<div class="container">
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                21. <ruby>欺<rt>Khi</rt></ruby><ruby>芾<rt>nào</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>結<rt>kết</rt></ruby><ruby>果<rt>quả</rt></ruby><ruby>試<rt>thi</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>結<rt>Kết</rt></ruby><ruby>果<rt>quả</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>常<rt>thường</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>公<rt>công</rt></ruby><ruby>布<rt>bố</rt></ruby><ruby>𡢐<rt>sau</rt></ruby><ruby>𠄽<rt>năm</rt></ruby><ruby>旬<rt>tuần</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                22. <ruby>𪵯<rt>Làm</rt></ruby><ruby>勢<rt>thế</rt></ruby><ruby>芾<rt>nào</rt></ruby><ruby>抵<rt>để</rt></ruby><ruby>覘<rt>xem</rt></ruby><ruby>結<rt>kết</rt></ruby><ruby>果<rt>quả</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>試<rt>Thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>覘<rt>xem</rt></ruby><ruby>結<rt>kết</rt></ruby><ruby>果<rt>quả</rt></ruby><ruby>𨑗<rt>trên</rt></ruby><ruby>張<rt>trang</rt></ruby> web <ruby>正<rt>chính</rt></ruby><ruby>式<rt>thức</rt></ruby><ruby>𧵑<rt>của</rt></ruby> VLET。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                23. <ruby>固<rt>Có</rt></ruby><ruby>給<rt>cấp</rt></ruby><ruby>証<rt>chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>固<rt>Có</rt></ruby>， <ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>達<rt>đạt</rt></ruby><ruby>要<rt>yêu</rt></ruby><ruby>求<rt>cầu</rt></ruby><ruby>𠱊<rt>sẽ</rt></ruby><ruby>認<rt>nhận</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>証<rt>chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby> VLET。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                24. <ruby>証<rt>Chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>時<rt>thời</rt></ruby><ruby>限<rt>hạn</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>証<rt>Chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby> VLET <ruby>空<rt>không</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>時<rt>thời</rt></ruby><ruby>限<rt>hạn</rt></ruby>。 <ruby>雖<rt>Tuy</rt></ruby><ruby>然<rt>nhiên</rt></ruby>， <ruby>一<rt>một</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>機<rt>cơ</rt></ruby><ruby>関<rt>quan</rt></ruby><ruby>或<rt>hoặc</rt></ruby><ruby>組<rt>tổ</rt></ruby><ruby>職<rt>chức</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>要<rt>yêu</rt></ruby><ruby>求<rt>cầu</rt></ruby><ruby>結<rt>kết</rt></ruby><ruby>果<rt>quả</rt></ruby> VLET <ruby>中<rt>trong</rt></ruby><ruby>一<rt>một</rt></ruby><ruby>昿<rt>khoảng</rt></ruby><ruby>時<rt>thời</rt></ruby><ruby> gian<rt>gian</rt></ruby><ruby>弌<rt>nhất</rt></ruby><ruby>定<rt>định</rt></ruby>， <ruby>為<rt>vì</rt></ruby><ruby>丕<rt>vậy</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>揇<rt>cần</rt></ruby><ruby>検<rt>kiểm</rt></ruby><ruby>查<rt>tra</rt></ruby><ruby>要<rt>yêu</rt></ruby><ruby>求<rt>cầu</rt></ruby><ruby>具<rt>cụ</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>曾<rt>từng</rt></ruby><ruby>単<rt>đơn</rt></ruby><ruby>位<rt>vị</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                25. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>吀<rt>xin</rt></ruby><ruby>給<rt>cấp</rt></ruby><ruby>又<rt>lại</rt></ruby><ruby>証<rt>chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>中<rt>Trong</rt></ruby><ruby>場<rt>trường</rt></ruby><ruby>合<rt>hợp</rt></ruby><ruby>𠅎<rt>mất</rt></ruby><ruby>証<rt>chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby>， <ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>要<rt>yêu</rt></ruby><ruby>求<rt>cầu</rt></ruby><ruby>給<rt>cấp</rt></ruby><ruby>又<rt>lại</rt></ruby>。
+        </div>
+    </div>
+
+</div>
+
+
+<div class="article-content" style="color: #4e4e4e;">
+    <div class="section-header">
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>各句哙恪<rt>Các câu hỏi khác</rt>
+        </div>
+        
+    </div>
+</div>
+<div class="container">
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                26. <ruby>固<rt>Có</rt></ruby><ruby>材<rt>tài</rt></ruby><ruby>料<rt>liệu</rt></ruby><ruby>練<rt>luyện</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>張<rt>Trang</rt></ruby> web <ruby>正<rt>chính</rt></ruby><ruby>式<rt>thức</rt></ruby><ruby>𧵑<rt>của</rt></ruby> VLET <ruby>供<rt>cung</rt></ruby><ruby>給<rt>cấp</rt></ruby><ruby>材<rt>tài</rt></ruby><ruby>料<rt>liệu</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>考<rt>khảo</rt></ruby><ruby>和<rt>và</rt></ruby><ruby>題<rt>đề</rt></ruby><ruby>卯<rt>mẫu</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                27. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>又<rt>lại</rt></ruby><ruby>𠮩<rt>nếu</rt></ruby><ruby>空<rt>không</rt></ruby><ruby>達<rt>đạt</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>試<rt>Thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>又<rt>lại</rt></ruby><ruby>中<rt>trong</rt></ruby><ruby>各<rt>các</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>𡢐<rt>sau</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                28. <ruby>固<rt>Có</rt></ruby><ruby>界<rt>giới</rt></ruby><ruby>限<rt>hạn</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>𠞺<rt>lần</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>空<rt>Không</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>界<rt>giới</rt></ruby><ruby>限<rt>hạn</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>𠞺<rt>lần</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>加<rt>gia</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                29. <ruby>固<rt>Có</rt></ruby><ruby>互<rt>hỗ</rt></ruby><ruby>助<rt>trợ</rt></ruby><ruby>渚<rt>cho</rt></ruby><ruby>人<rt>người</rt></ruby><ruby>缺<rt>khuyết</rt></ruby><ruby>疾<rt>tật</rt></ruby><ruby>空<rt>không</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>班<rt>Ban</rt></ruby><ruby>組<rt>tổ</rt></ruby><ruby>職<rt>chức</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>供<rt>cung</rt></ruby><ruby>給<rt>cấp</rt></ruby><ruby>互<rt>hỗ</rt></ruby><ruby>助<rt>trợ</rt></ruby><ruby>符<rt>phù</rt></ruby><ruby>合<rt>hợp</rt></ruby><ruby>渚<rt>cho</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>缺<rt>khuyết</rt></ruby><ruby>疾<rt>tật</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-row">
+            <div class="q-icon">Q</div>
+            <div class="question-text">
+                30. <ruby>固<rt>Có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>連<rt>liên</rt></ruby><ruby>繋<rt>kết</rt></ruby><ruby>𠇍<rt>với</rt></ruby><ruby>頒<rt>Ban</rt></ruby><ruby>組<rt>tổ</rt></ruby><ruby>職<rt>chức</rt></ruby><ruby>憑<rt>bằng</rt></ruby><ruby>格<rt>cách</rt></ruby><ruby>芾<rt>nào</rt></ruby>?
+            </div>
+        </div>
+        <div class="answer-text">
+            <ruby>試<rt>Thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>連<rt>liên</rt></ruby><ruby>繋<rt>kết</rt></ruby><ruby>過<rt>qua</rt></ruby> email <ruby>或<rt>hoặc</rt></ruby><ruby>張<rt>trang</rt></ruby> web <ruby>正<rt>chính</rt></ruby><ruby>式<rt>thức</rt></ruby><ruby>𧵑<rt>của</rt></ruby> VLET。
+        </div>
+    </div>
+
+</div>
+
+    </article>
+</div>
+<footer class="jlpt-footer">
+    <div class="footer-links">
+      |   <a href="#">政策張WEB</a> | 
+        <a href="#">政策保密</a> | 
+        <a href="#">初図張WEB</a> | 
+        <a href="#">名目連結</a>| 
+    </div>
+
+    <div class="footer-desc">
+       <ruby> 張㖠𪜀張正式𧵑期試打價能力㗂越, 得財助𤳄院翰林院科学社会越南和協会発展邦交越南。<rt>Trang này là trang chính thức của kỳ thi đánh giá năng lực tiếng việt được tài trợ bởi hàn lâm viện khoa học xã hội và hiệp hội phát triển bang giao việt nam</rt></ruby>
+    </div>
+
+    <div class="footer-logos">
+        <div class="org">
+            <img src="../pik/logo2.png">
+        </div>
+        <div class="org">
+            <img src="../pik/logo4.png" >
+        </div>
+    </div>
+
+    <div class="copyright">
+        Copyright © 2012 Vietnam Association for Foreign Affairs Development / Vietnam Academy of Social Sciences
+    </div>
+</footer>
+
+</body>
+</html>

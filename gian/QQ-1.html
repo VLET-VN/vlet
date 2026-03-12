@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登記VLET | 越南語能力檢定系統</title>
+
+    <style>
+        @font-face {
+            font-family: 'HanNomGothic';
+            src: url('.././Han-NomGothic.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --primary-color: #003366;
+            --accent-color: #d4af37;
+            --bg-color: #f4f7f9;
+            --text-color: #333;
+            --border-radius: 8px;
+        }
+
+        body {
+            background: var(--bg-color);
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'HanNomGothic', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            overflow: hidden;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .header {
+            padding: 10px;
+            text-align: center;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo img {
+            width: 180px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .form-container {
+            padding: 40px;
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        label {
+            font-weight: 600;
+            color: #555;
+            text-align: right;
+        }
+
+        input, select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0,51,102,0.1);
+        }
+
+        .reg-display {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: var(--border-radius);
+            border: 1px dashed var(--primary-color);
+            text-align: center;
+        }
+
+        .reg-label {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .reg-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background: #004488;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .formgrid {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+            label {
+                text-align: left;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">
+            <img src="../pik/vlet.png" alt="VLET Logo" onerror="this.style.display='none'">
+        </div>
+        <div class="title"><ruby>系統登記期試打價能力㗂越<rt>hệ thống đăng ký thì thi đánh giá năng lực tiếng việt</rt></ruby></div>
+        <div class="subtitle">Vietnamese Language Evaluation Test</div>
+    </div>
+
+    <div class="form-container">
+        <div class="formgrid">
+            <label><ruby>戸𥏍<rt>họ tên</rt></ruby> / Name</label>
+            <input id="name" placeholder="如護照">
+
+            <label><ruby>密口<rt>mật khẩu</rt></ruby> / Password</label>
+            <input type="password" id="pass" placeholder="••••••••">
+
+            <label><ruby>区域<rt>khu vực</rt></ruby> / Region</label>
+            <select id="region"></select>
+
+            <label><ruby>国家<rt>quốc gia</rt></ruby> / Country</label>
+            <select id="country"></select>
+
+            <label><ruby>城舖<rt>thành phố</rt></ruby> / City</label>
+            <select id="city"></select>
+
+            <label><ruby>坭試<rt>nơi thi</rt></ruby> / Test Center</label>
+            <select id="center"></select>
+
+            <label><ruby>級度<rt>cấp độ</rt></ruby> / Level</label>
+            <select id="level">
+                <option value="1">V1 </option>
+                <option value="2">V2 </option>
+                <option value="3">V3 </option>
+                <option value="4">V4</option>
+                <option value="5">V5</option>
+                <option value="6">V6</option>
+            </select>
+        </div>
+
+        <div class="reg-display">
+            <div class="reg-label"><ruby>碼登記<rt>mã đăng ký</rt></ruby></div>
+            <div class="reg-number" id="result">NOT GENERATED</div>
+        </div>
+
+        <button onclick="register()">寄要求登記</button>
+    </div>
+</div>
+
+<script>
+// --- 此處保留您原本的 JavaScript 邏輯 ---
+const data = {
+    "online":{ region:0, cities:{"Hanoi":["online"],"HCM City":["online"],"Da Nang":["online"]}},
+    "Vietnam":{ region:1, cities:{"Hanoi":["Hanoi University","VNU ULIS"],"HCM City":["VNU HCM","HCM Open University"],"Da Nang":["Da Nang University","Duy Tan University"]}},
+    "Japan":{ region:2, cities:{"Tokyo":["Tokyo University","Waseda University"],"Osaka":["Osaka University","Kansai University"],"Fukuoka":["Kyushu University","Fukuoka University"]}},
+    "China":{ region:2, cities:{"Beijing":["Peking University","BLCU"],"Shanghai":["Fudan University","SISU"],"Guangzhou":["Sun Yat-sen University","Jinan University"]}},
+    "Korea":{ region:2, cities:{"Seoul":["Seoul National University","Yonsei University"],"Busan":["Pusan National University","Dong-A University"],"Daegu":["Kyungpook National University","Keimyung University"]}},
+    "Thailand":{ region:2, cities:{"Bangkok":["Chulalongkorn University","Thammasat University"],"Chiang Mai":["Chiang Mai University","Maejo University"],"Phuket":["Prince of Songkla University","Phuket Rajabhat"]}},
+    "India":{ region:4, cities:{"Delhi":["Delhi University","JNU"],"Mumbai":["Mumbai University","IIT Bombay"],"Bangalore":["Bangalore University","IISc"]}},
+    "UAE":{ region:3, cities:{"Dubai":["University of Dubai","Zayed University"],"Abu Dhabi":["UAE University","Khalifa University"],"Sharjah":["American University of Sharjah","University of Sharjah"]}},
+    "Germany":{ region:5, cities:{"Berlin":["Humboldt University","FU Berlin"],"Munich":["LMU Munich","TUM"],"Frankfurt":["Goethe University","Frankfurt UAS"]}},
+    "USA":{ region:7, cities:{"New York":["Columbia University","NYU"],"Los Angeles":["UCLA","USC"],"Chicago":["University of Chicago","Northwestern"]}},
+    "Australia":{ region:9, cities:{"Sydney":["University of Sydney","UNSW"],"Melbourne":["University of Melbourne","Monash"],"Brisbane":["University of Queensland","QUT"]}}
+};
+
+const regionNames={0:"online",1:"Vietnam",2:"East Asia & Southeast Asia",3:"Middle East",4:"South Asia",5:"Europe",7:"North America",9:"Oceania"};
+
+const regionSelect=document.getElementById("region");
+const countrySelect=document.getElementById("country");
+const citySelect=document.getElementById("city");
+const centerSelect=document.getElementById("center");
+
+function loadRegions(){
+    regionSelect.innerHTML="";
+    Object.entries(regionNames).forEach(([id,name])=>{
+        let op=document.createElement("option");
+        op.value=id; op.text=name;
+        regionSelect.appendChild(op);
+    });
+    loadCountries();
+}
+
+function loadCountries(){
+    countrySelect.innerHTML="";
+    let r=regionSelect.value;
+    for(let c in data){
+        if(data[c].region==r){
+            let op=document.createElement("option");
+            op.value=c; op.text=c;
+            countrySelect.appendChild(op);
+        }
+    }
+    loadCities();
+}
+
+function loadCities(){
+    citySelect.innerHTML="";
+    let c=countrySelect.value;
+    for(let city in data[c].cities){
+        let op=document.createElement("option");
+        op.value=city; op.text=city;
+        citySelect.appendChild(op);
+    }
+    loadCenters();
+}
+
+function loadCenters(){
+    centerSelect.innerHTML="";
+    let country=countrySelect.value;
+    let city=citySelect.value;
+    data[country].cities[city].forEach(c=>{
+        let op=document.createElement("option");
+        op.value=c; op.text=c;
+        centerSelect.appendChild(op);
+    });
+}
+
+regionSelect.onchange=loadCountries;
+countrySelect.onchange=loadCities;
+citySelect.onchange=loadCenters;
+loadRegions();
+
+function nextNumber(){
+    let n=localStorage.getItem("vlet_number");
+    if(!n) n=1; else n=parseInt(n)+1;
+    localStorage.setItem("vlet_number",n);
+    let num=(n%1000).toString().padStart(3,"0");
+    let letter=String.fromCharCode(65+Math.floor(n/1000));
+    return num+letter;
+}
+
+function register(){
+    let year = new Date().getFullYear().toString().slice(-2);
+    let level=document.getElementById("level").value;
+    let country=countrySelect.value;
+    let city=(citySelect.selectedIndex+1).toString().padStart(2,"0");
+    let center=(centerSelect.selectedIndex+1).toString().padStart(2,"0");
+    let region=data[country].region;
+    let personal=nextNumber();
+    let code=year+"-"+region+city+center+"-"+level+personal;
+    
+    document.getElementById("result").innerText=code;
+    
+    // 增加一個成功提示
+    alert("Application Submitted Successfully!\nYour ID: " + code);
+}
+</script>
+
+</body>
+</html>

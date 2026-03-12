@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>期試打價能力㗂越</title>
+      <link rel="stylesheet" href="../style.css" />
+    <style>/* 容器：確保左右兩欄並排 */
+.main-content-wrapper {
+    display: flex;
+    max-width: 960px;
+    margin: 20px auto;
+    gap: 30px;
+}
+
+/* --- 側邊欄樣式 --- */
+/* 側邊欄容器 */
+.inner-sidebar {
+    flex: 0 0 260px; /* 固定 300px，不放大也不縮小 */
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+}
+/* --- 選單區 (斜紋背景 + 紅圖示) --- */
+.side-menu {
+  font-family: 'HanNomGothic', serif;
+    list-style: none;
+    padding: 0;
+    font-weight: 400;
+    margin: 0;
+}
+
+.side-menu li {
+    border-top: 1px solid #ddd;
+}
+
+.side-menu a {
+    display: block;
+    padding: 15px 15px 15px 40px;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    /* 極淺斜紋背景 */
+    background: repeating-linear-gradient(
+        45deg,
+        #fcfcfc,
+        #fcfcfc 4px,
+        #ffffff 4px,
+        #ffffff 8px
+    );
+}
+.header-title{
+    color: #002403;
+}
+
+rt {
+            font-size: 0.55em;
+            color: #666;
+            line-height: 1.0;
+        }
+.article-content p {
+            text-align: justify;
+        }
+.article-content {
+            border-radius: 8px;
+        }
+        .page-article {
+
+            font-family: 'HanNomGothic', serif;
+        }
+.side-menu a::before {
+    content: '▶';
+    position: absolute;
+    left: 15px;
+    color: #e6002d;
+    font-size: 12px;
+}
+
+.side-menu a:hover {
+    background: #f0f0f0;
+}
+.side-menu a.active-item {
+    background: #f0f0f0 !important; /* 強制常駐背景色 */
+    font-weight: bold;              /* 增加粗體區隔 */
+}
+/* --- 考試日期區 (底部區塊) --- */
+.exam-date-box {
+  margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.exam-header {
+    background: #0051e6;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    padding-top: 14px;
+    padding-bottom: 8px;
+    font-weight: bold;
+    /* 這裡也可以加斜紋 */
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0, rgba(255,255,255,0.1) 2px, transparent 2px, transparent 4px);
+}
+.container1 {
+            background-color: white;
+            width: 100%;
+            max-width: 850px;
+            padding: 30px 50px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+
+        .header-title1 {
+            font-size: 1.4rem;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .header-title1::before {
+            content: "■";
+            color: #d32f2f;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        .description1 {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .section-title1 {
+            font-weight: bold;
+            font-size: 1.15rem;
+            margin-top: 45px;
+            margin-bottom: 15px;
+        }
+
+        /* 表格通用樣式 */
+        .score-table1 {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 0.88rem;
+            margin-bottom: 10px;
+        }
+.container { display: flex; align-items: center; justify-content: center; background-color: white; padding: 20px; }
+        table { border-collapse: collapse; width: 450px; text-align: center; font-size: 14px; }
+        th { border: 1px solid #ccc; padding: 5px; font-weight: normal; }
+        td { border: 1px solid #ccc; padding: 10px; position: relative;height: 30px; /* 強制所有行等高 */ }
+        tr {
+        height: 10px; /* 你可以根據需要調整這個數值，例如 50px 或 70px */
+    }
+        
+        
+        /* Header styles */
+        .main-header { background-color: #e88d8d; color: white; border: none; padding: 8px; font-size: 16px; }
+        .sub-header { background-color: #f1dada; }
+        
+        /* Layout styles */
+        .spacer { height: 10px; border: none !important; }
+        .arrow { font-size: 40px; margin: 0 15px; color: #ccc; }
+        
+        .score-table1 th, .score-table1 td {
+            border: 1px solid #bbb;
+            padding: 12px 8px;
+        }
+
+        .bg-pink1 {
+            background-color: #fdeef1;
+            font-weight: bold;
+        }
+
+        .score-display1 {
+            font-size: 1.2rem;
+            height: 45px;
+        }
+
+        /* 參考資訊區塊 */
+        .ref-wrapper1 {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+        }
+
+        .ref-label1 {
+            text-align: right;
+            font-size: 0.75rem;
+            color: #444;
+            margin-bottom: 4px;
+        }
+
+        .ref-box1 {
+            border: 1px solid #bbb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ref-header1 {
+            background-color: #fdeef1;
+            padding: 10px 5px;
+            font-weight: bold;
+            font-size: 0.7rem;
+            
+            border-bottom: 1px solid #bbb;
+            min-height: 40  px;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .ref-content-row1 {
+            display: flex;
+            height: 100%;
+            text-align: center;
+            align-items: center;
+        }
+
+        .ref-sub-col1 {
+            flex: 1;
+            border-right: 1px solid #bbb;
+            padding: 15px 5px;
+            font-size: 0.85rem;
+        }
+
+        .ref-sub-col1:last-child {
+            border-right: none;
+        }
+
+        .highlight-red1 {
+            border: 2px solid #ff0000 !important;
+            flex: 1;
+        }
+
+        .red-text1 {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+.exam-body {
+    padding: 15px;
+    font-size: 14px;
+}
+
+.exam-body p { margin: 8px 0; }
+.exam-body strong { color: #007fe6; font-size: 16px; }
+
+.exam-footer {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    font-size: 12px;
+    color: #666;
+}
+/* 頂部 01 區塊 */
+.page-title-badge {
+    border: 1px solid #ddd;
+    border-bottom: none;
+    padding: 15px;
+    position: relative;
+    border-radius: 8px 8px 0 0; /* 上方圓角 */
+}
+.section-header {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffffff 0%, #f7f7f7 100%);
+            border: 1px solid #dcdcdc;
+            padding: 8px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+.red-dots {
+            display: grid;
+            grid-template-columns: repeat(2, 6px);
+            grid-gap: 3px;
+            margin-right: 12px;
+        }
+.dot {
+            width: 6px;
+            height: 6px;
+            background-color: #006be6; /* JLPT 專屬紅色 */
+        }
+.page-title-badge .num {
+    background-color: #1e73be; /* 桃紅色圓圈 */
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 50% 50% 50% 0;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            border: 1px solid #aaa;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 10px;
+        }
+        .header-row {
+            background-color: #fce4ec; /* Màu hồng nhạt */
+        }
+        .level-col {
+            width: 12%;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+        .category-col {
+            width: 63%;
+            text-align: left;
+            padding-left: 20px;
+        }
+        .score-col {
+            width: 25%;
+        }
+        .total-row {
+            background-color: #fff3e0; /* Màu cam nhạt cho tổng điểm */
+        }
+
+/* 橘色漸層橫條 */
+.orange-bar {
+    height: 8px;
+    background: linear-gradient(90deg, #ff9900 0%, #ff9900 50%, transparent 100%);
+    margin-top: 10px;
+}
+
+/* 選單清單 */
+.side-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+}
+.blue-text { color: #0044cc; font-size: 0.8em;}
+        .red-text { color: #cc0000; font-size: 0.8em;}
+        .gray-text { color: #444; font-size: 0.8em; }
+.highlight-text {
+            font-weight: 600;
+        }
+.side-menu li {
+    border: 1px solid #ddd; /* 灰色線條 */
+    margin-bottom: -1px; /* 防止雙線條 */
+    background: #fdfdfd;
+}
+
+.side-menu li:last-child {
+    border-radius: 0 0 8px 8px; /* 下方圓角 */
+}
+
+.side-menu a {
+    display: block;
+    padding: 15px 10px 15px 35px; /* 為圖示留空間 */
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    /* 斜紋背景效果 */
+    background-image: repeating-linear-gradient(
+        45deg,
+        #f9f9f9,
+        #f9f9f9 5px,
+        
+        #ffffff 5px,
+        #ffffff 10px
+    );
+    
+}
+.vertical-spacer {
+        width: 25px; /* 您可以調整這個寬度來控制左右距離 */
+        border: none !important; /* 移除邊框 */
+        background-color: white;
+    }
+
+    /* 左右兩張表中間的箭頭行 */
+    .arrow-row td {
+        border: none !important;
+        padding: 15px 0;
+        font-size: 20px;
+    }
+
+.score-table rt {
+        color: #ffffff; 
+        font-size: 0.4em;
+    }
+    /* 內部小間隔（橫向） */
+    .row-spacer td {
+        height: 10px;
+        border: none !important;
+    }
+.side-menu a:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* 紅色播放圖示 */
+.side-menu a::before {
+    content: '▶';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1e73be;
+    font-size: 12px;
+}
+.link-text {
+            color: var(--link-blue);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+/* 滑鼠經過效果 */
+.side-menu a:hover {
+    background-image: none;
+    background-color: #f0f0f0;
+}
+/* 照片限制：確保側邊欄圖片不會爆開 */
+.sidebar-image-box img {
+    width: 100%;    /* 寬度百点之百跟隨側邊欄 */
+    max-width: 280px; 
+    height: auto;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+}
+
+.page-title-badge {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-top: 5px solid #1e73be; /* 頂部紅條 */
+}
+
+/* --- 右側內容樣式 --- */
+.page-article {
+    min-width: 0; /* 防止 Flex 子元素溢出 */
+    flex-grow: 1; /* 自動填滿剩餘空間 */
+}
+
+.article-header img {
+    /* 圓角設定，數值越大越圓 */
+    border-radius: 5px; 
+    
+    /* 灰色線條：実線、1像素寬、顏色為中灰色 */
+    border: 1px solid #ccc; 
+    
+    /* 確保圖片適應容器 */
+    max-width: 100%;
+    height: auto;
+    display: block; /* 消除圖片下方微小間隙 */
+}
+
+.grid-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 兩欄並排 */
+    gap: 40px 20px; /* 上下與左右間距 */
+}
+
+.info-block h3 {
+    color: #005599;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 5px;
+    font-size: 16px;
+}
+.container-v2 {
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .section-v2 {
+            margin-bottom: 50px;
+        }
+
+        .title-v2 {
+            font-size: 26px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .dot-v2 {
+            width: 18px;
+            height: 18px;
+            background: #000;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* 表格通用樣式 v2 */
+        .table-main-v2 {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            table-layout: fixed;
+        }
+
+        .table-main-v2 th, .table-main-v2 td {
+            border: 1px solid #000;
+            padding: 8px;
+        }
+
+        .bg-gray-v2 { background-color: #fff; }
+
+        /* 字喃大小微調 v2 */
+        .label-ja-v2 { font-size: 11px; font-weight: bold; line-height: 1.2; }
+        .label-en-v2 { font-size: 10px; font-weight: normal; }
+        .score-num-v2 { font-size: 28px; font-weight: bold; }
+        .score-total-v2 { font-size: 32px; font-weight: bold; }
+        .slash-v2 { font-size: 18px; font-weight: normal; color: #666; }
+
+        /* 紅框重點 v2 */
+        .border-red-v2 {
+            border: 4px solid #d92b2b !important;
+        }
+
+        /* 箭頭 v2 */
+        .arrow-v2 {
+            color: #d92b2b;
+            font-size: 35px;
+            text-align: center;
+            margin: 5px 0;
+            line-height: 1;
+        }
+
+        /* 下方參考情報區塊 v2 */
+        .ref-container-v2 {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .ref-box-v2 {
+            border: 1px solid #000;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 130px;
+        }
+
+        .ref-header-v2 {
+            border-bottom: 1px solid #000;
+            padding: 5px;
+            background: #fff;
+            text-align: center;
+            min-height: 45px;
+        }
+
+        .ref-content-v2 {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .inner-table-v2 {
+            width: 100%;
+            height: 100%;
+            border-collapse: collapse;
+        }
+
+        .inner-table-v2 td {
+            border: none;
+            border-right: 1px solid #000;
+            padding: 5px;
+            width: 33.3%;
+        }
+
+        .inner-table-v2 td:last-child { border-right: none; }
+
+        .circle-num-v2 {
+            display: inline-block;
+            border: 1px solid #000;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 11px;
+            line-height: 16px;
+            vertical-align: middle;
+        }
+</style>
+</head>
+<body>
+<header class="jlpt-header">
+<div class="header-top">
+  <a href="../index.html">
+    <div class="row-logo">
+      <img src="../pik/vlet.png" alt="JLPT Logo" class="main-logo">
+    </div>
+     </a>
+    <div class="row-utils">
+      <div class="lang-links">
+      <span class="divider">|</span>
+      <a href="#">English</a>
+      <span class="divider">|</span>
+      <a href="../index.html">字喃繁体</a>
+      <span class="divider">|</span>
+      <a href="#">繁體中文</a>
+    </div>
+      <div class="search-controls">
+        | <a href="../index.html">HOME</a> | 
+        <div class="search-box">
+          <input type="text" placeholder="Google 提供">
+          <button class="search-btn">尋斂</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-grid">
+    <a href="VLET.html" class="nav-item"><ruby>期試打價能力㗂越𪜀咦<rt>Kỳ thi đánh giá năng lực tiếng việt là gì</rt></ruby></a>
+    <a href="TT.html" class="nav-item"  style="  background: #1e73be; color: white;"><ruby>実施期試和通報結果<rt style="color: white;">Thực thi kỳ thi và thông báo kết quả</rt></ruby></a>
+    <a href="QQ.html" class="nav-item"><ruby>規程手続預試<rt>Quy trình thủ tục dự thi</rt></ruby></a>
+    <a href="#" class="nav-item"><ruby>参預直線<rt>Tham dự trực tuyến</rt></ruby></a>
+    <a href="SV.html" class="nav-item"><ruby>向引撝冊和材料<rt>Hướng dẫn về sách và tài liệu</rt></ruby></a>
+    <a href="kithi.html" class="nav-item"><ruby>発行証紙期試<rt>Phát hành chứng chỉ kỳ thi</rt></ruby></a>
+    <a href="solieu.html" class="nav-item"><ruby>数料統計<rt>Số liệu thống kê</rt></ruby></a>
+    <a href="cauhoi.html" class="nav-item"><ruby>句𠳨常﨤<rt>Câu hỏi thường gắp</rt></ruby></a>
+  </nav>
+</header>
+<div class="main-content-wrapper">
+    <aside class="inner-sidebar">
+        <div class="page-title-badge">
+            <span class="num">02</span>
+            <div class="title-text">
+                <ruby>実施期試和通報結果<rt>Thực thi kỳ thi và thông báo kết quảì</rt></ruby>
+            </div>
+            <div class="orange-bar"></div>
+        </div>
+
+        <ul class="side-menu">
+            <li><a href="TT.html" ><ruby>構築題試和門試<rt>Cấu trúc đề thi và môn thi</rt></ruby></a></li>
+            <li><a href="TT2.html" class="active-item"><ruby>分類点数・打價結果・通報結果<rt>Phân loại điểm số, đánh giá kết quả và thông báo kết quả</rt></a></li>
+            <li><a href="TT3.html"><ruby>発表結果期試<rt>phát biểu  kết quả kỳ thi</rt></ruby></a></li>
+        </ul>
+
+        <div class="exam-date-box">
+        <div class="exam-header" >
+            <ruby>連絡班組職<rt style="color: white;">liên lạc ban tổ chức</rt></ruby>
+        </div>
+        <div class="exam-body">
+            <p>TEL：03-688-019</p>
+            <p>Mail：vletbantochuc@vlpt.vn</p>
+            <div class="exam-footer" style="font-family: 'HanNomGothic', serif; font-size: 13px;">
+                <p>・𪵯役𠓨9:00-18:00次二𦤾次六行旬(外除仍日礼)</p>
+            </div>
+        </div>
+    </div>
+    </aside>
+    <article class="page-article">
+      <div class="article-header">
+              <img src="../pik/TT2.png"  style="width: 100%; height: auto;">
+      </div>
+<div class="article-content" style="color: #4e4e4e;">
+<div class="section-header">
+<div class="red-dots">
+<div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div>
+</div>
+<div class="header-title">
+<ruby>分類点遶級度和範囲点<rt>Phân loại điểm theo cấp độ và phạm vi điểm</rt></ruby>
+</div>
+
+</div>
+<p style="line-height: 2.5; font-size: 0.8em;">
+    <ruby>対<rt>đối</rt></ruby><ruby>𠇍<rt>với</rt></ruby> V1，V2 <ruby>和<rt>và</rt></ruby> V3，
+    <ruby>点<rt>điểm</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>𢺺<rt>phân</rt></ruby><ruby>成<rt>thành</rt></ruby>
+    <ruby>三<rt>ba</rt></ruby><ruby>份<rt>phần</rt></ruby>：
+    <ruby>見<rt>kiến</rt></ruby><ruby>識<rt>thức</rt></ruby><ruby>言<rt>ngôn</rt></ruby><ruby>語<rt>ngữ</rt></ruby>
+    〔<ruby>字<rt>tự</rt></ruby><ruby>曰<rt>viết</rt></ruby>，<ruby>詞<rt>từ</rt></ruby><ruby>彙<rt>vựng</rt></ruby>，<ruby>語<rt>ngữ</rt></ruby><ruby>法<rt>pháp</rt></ruby>〕，
+    <ruby>読<rt>đọc</rt></ruby><ruby>暁<rt>hiểu</rt></ruby>，
+    <ruby>𦖑<rt>nghe</rt></ruby><ruby>暁<rt>hiểu</rt></ruby>。
+    <ruby>対<rt>đối</rt></ruby><ruby>𠇍<rt>với</rt></ruby> V4 V5 <ruby>和<rt>và</rt></ruby> V6，
+    <ruby>点<rt>điểm</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>𢺺<rt>phân</rt></ruby><ruby>成<rt>thành</rt></ruby>
+    <ruby>二<rt>hai</rt></ruby><ruby>份<rt>phần</rt></ruby>：
+    <ruby>見<rt>kiến</rt></ruby><ruby>識<rt>thức</rt></ruby><ruby>言<rt>ngôn</rt></ruby><ruby>語<rt>ngữ</rt></ruby>
+    〔<ruby>字<rt>tự</rt></ruby><ruby>曰<rt>viết</rt></ruby>，<ruby>詞<rt>từ</rt></ruby><ruby>彙<rt>vựng</rt></ruby>，<ruby>語<rt>ngữ</rt></ruby><ruby>法<rt>pháp</rt></ruby>〕
+    <ruby>和<rt>và</rt></ruby> <ruby>読<rt>đọc</rt></ruby><ruby>暁<rt>hiểu</rt></ruby>，
+    <ruby>𦖑<rt>nghe</rt></ruby><ruby>暁<rt>hiểu</rt></ruby>。
+</p>
+<table>
+    <thead>
+        <tr class="header-row">
+            <th><ruby>級度<rt>Cấp độ</rt></ruby></th>
+            <th><ruby>分𢺺点数<rt>Phân chia điểm số</rt></ruby></th>
+            <th><ruby>範囲点数<rt>Phạm vi điểm số</rt></ruby></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="4" class="level-col" style="background-color: #f3e5f5;">V1</td>
+            <td class="category-col"><ruby>見識言語<rt>Kiến thức ngôn ngữ</rt></ruby> (<ruby>字喃<rt>Chữ Nôm</rt></ruby>・<ruby>詞彙<rt>Từ vựng</rt></ruby>・<ruby>語法<rt>Ngữ pháp</rt></ruby>)</td>
+            <td class="score-col">0 ～ 40 <ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr><td class="category-col"><ruby>読暁<rt>Đọc hiểu</rt></ruby></td><td>0 ～ 80 <ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr><td class="category-col"><ruby>𦖑暁<rt>Nghe hiểu</rt></ruby></td><td>0 ～ 80<ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr class="total-row"><td><strong><ruby>総点達得<rt>Tổng hợp điểm số</rt></ruby></strong></td><td><strong>0 ～ 200 <ruby>点<rt>điểm</rt></ruby></strong></td></tr>
+
+        <tr>
+            <td rowspan="4" class="level-col" style="background-color: #e8f5e9;">V2</td>
+            <td class="category-col"><ruby>見識言語<rt>Kiến thức ngôn ngữ</rt></ruby> (<ruby>字喃<rt>Chữ Nôm</rt></ruby>・<ruby>詞彙<rt>Từ vựng</rt></ruby>・<ruby>語法<rt>Ngữ pháp</rt></ruby>)</td>
+            <td>0 ～ 40 <ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr><td class="category-col"><ruby>読暁<rt>Đọc hiểu</rt></ruby></td><td>0 ～ 80 <ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr><td class="category-col"><ruby>𦖑暁<rt>Nghe hiểu</rt></ruby></td><td>0 ～ 80 <ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr class="total-row"><td><strong><ruby>総点達得<rt>Tổng hợp điểm số</rt></ruby></strong></td><td><strong>0 ～ 200 <ruby>点<rt>điểm</rt></ruby></strong></td></tr>
+
+        <tr>
+            <td rowspan="4" class="level-col" style="background-color: #e3f2fd;">V3</td>
+            <td class="category-col"><ruby>見識言語<rt>Kiến thức ngôn ngữ</rt></ruby> (<ruby>字喃<rt>Chữ Nôm</rt></ruby>・<ruby>詞彙<rt>Từ vựng</rt></ruby>・<ruby>語法<rt>Ngữ pháp</rt></ruby>)</td>
+            <td>0 ～ 60 <ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr><td class="category-col"><ruby>読暁<rt>Đọc hiểu</rt></ruby></td><td>0 ～ 60 <ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr><td class="category-col"><ruby>𦖑暁<rt>Nghe hiểu</rt></ruby></td><td>0 ～ 80 <ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr class="total-row"><td><strong><ruby>総点達得<rt>Tổng hợp điểm số</rt></ruby></strong></td><td><strong>0 ～ 200 <ruby>点<rt>điểm</rt></ruby></strong></td></tr>
+
+        <tr>
+            <td rowspan="3" class="level-col" style="background-color: #fffde7;">V4</td>
+            <td class="category-col"><ruby>見識言語<rt>Kiến thức ngôn ngữ</rt></ruby> (<ruby>字喃<rt>Chữ Nôm</rt></ruby>・<ruby>詞彙<rt>Từ vựng</rt></ruby>・<ruby>語法<rt>Ngữ pháp</rt></ruby>)・<ruby>読暁<rt>Đọc hiểu</rt></ruby></td>
+            <td>0 ～ 120 <ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr><td class="category-col"><ruby>𦖑暁<rt>Nghe hiểu</rt></ruby></td><td>0 ～ 80 <ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr class="total-row"><td><strong><ruby>総点達得<rt>Tổng hợp điểm số</rt></ruby></strong></td><td><strong>0 ～ 200 <ruby>点<rt>điểm</rt></ruby></strong></td></tr>
+
+        <tr>
+            <td rowspan="3" class="level-col" style="background-color: #fbe9e7;">V5</td>
+            <td class="category-col"><ruby>見識言語<rt>Kiến thức ngôn ngữ</rt></ruby> (<ruby>字喃<rt>Chữ Nôm</rt></ruby>・<ruby>詞彙<rt>Từ vựng</rt></ruby>・<ruby>語法<rt>Ngữ pháp</rt></ruby>)・<ruby>読暁<rt>Đọc hiểu</rt></ruby></td>
+            <td>0 ～ 120 <ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr><td class="category-col"><ruby>𦖑暁<rt>Nghe hiểu</rt></ruby></td><td>0 ～ 80 <ruby>点<rt>điểm</rt></ruby></td></tr>
+        <tr class="total-row"><td><strong><ruby>総点達得<rt>Tổng hợp điểm số</rt></ruby></strong></td><td><strong>0 ～ 200 <ruby>点<rt>điểm</rt></ruby></strong></td></tr>
+
+        <tr>
+            <td rowspan="3" class="level-col" style="background-color: #f1f8e9;">V6</td>
+            <td class="category-col"><ruby>見識言語<rt>Kiến thức ngôn ngữ</rt></ruby>・<ruby>読暁<rt>Đọc hiểu</rt></ruby></td>
+            <td>0 ～ 120 <ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr><td class="category-col"><ruby>𦖑暁<rt>Nghe hiểu</rt></ruby></td><td>0 ～ 80 <ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr class="total-row"><td><strong><ruby>総点達得<rt>Tổng hợp điểm số</rt></ruby></strong></td><td><strong>0 ～ 200 <ruby>点<rt>điểm</rt></ruby></strong></td></tr>
+    </tbody>
+</table>
+
+  <tbody>
+    <div class="article-content" style="color: #4e4e4e;">
+<div class="section-header">
+<div class="red-dots">
+<div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div>
+</div>
+<div class="header-title">
+<ruby>格分別結果<rt>các phân biệt kết quả</rt></ruby>
+</div>
+
+
+</div>
+
+<div style="color: #002403; margin-bottom: 30px;">
+
+        <ruby>抵<rt>Để</rt></ruby><ruby>杜<rt>đỗ</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby>，<ruby>勤<rt>cần</rt></ruby><ruby>答<rt>đáp</rt></ruby><ruby>応<rt>ứng</rt></ruby><ruby>二<rt>hai</rt></ruby><ruby>條<rt>điều</rt></ruby><ruby>件<rt>kiện</rt></ruby><ruby>𡢐<rt>sau</rt></ruby>：
+
+    <p>
+        ① <ruby>総<rt>Tổng</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>𬆃<rt>phải</rt></ruby><ruby>平<rt>bằng</rt></ruby><ruby>或<rt>hoặc</rt></ruby><ruby>高<rt>cao</rt></ruby><ruby>欣<rt>hơn</rt></ruby><ruby>墨<rt>mức</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>勤<rt>cần</rt></ruby><ruby>切<rt>thiết</rt></ruby><ruby>抵<rt>để</rt></ruby><ruby>杜<rt>đỗ</rt></ruby>﹝<ruby>即<rt>tức</rt></ruby><ruby>𪜀<rt>là</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>杜<rt>đỗ</rt></ruby>﹞。
+    </p>
+
+    <p>
+        ② <ruby>点<rt>Điểm</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>曾<rt>từng</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>共<rt>cũng</rt></ruby><ruby>𬆃<rt>phải</rt></ruby><ruby>平<rt>bằng</rt></ruby><ruby>或<rt>hoặc</rt></ruby><ruby>高<rt>cao</rt></ruby><ruby>欣<rt>hơn</rt></ruby><ruby>墨<rt>mức</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>勤<rt>cần</rt></ruby><ruby>切<rt>thiết</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>規<rt>quy</rt></ruby><ruby>定<rt>định</rt></ruby><ruby>渚<rt>cho</rt></ruby><ruby>曾<rt>từng</rt></ruby><ruby>份<rt>phần</rt></ruby>﹝<ruby>即<rt>tức</rt></ruby><ruby>𪜀<rt>là</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>準<rt>chuẩn</rt></ruby>﹞。
+    </p>
+
+        ※ <ruby>𠮩<rt>Nếu</rt></ruby><ruby>衹<rt>chỉ</rt></ruby><ruby>勤<rt>cần</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>𠬠<rt>một</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>空<rt>không</rt></ruby><ruby>達<rt>đạt</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>準<rt>chuẩn</rt></ruby>，<ruby>𬀦<rt>dù</rt></ruby><ruby>𠱋<rt>rằng</rt></ruby><ruby>総<rt>tổng</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>高<rt>cao</rt></ruby><ruby>𦤾<rt>đến</rt></ruby><ruby>叨<rt>đâu</rt></ruby><ruby>共<rt>cũng</rt></ruby><ruby>𠱊<rt>sẽ</rt></ruby><ruby>被<rt>bị</rt></ruby><ruby>跌<rt>trượt</rt></ruby>。
+</div>
+<table  class="score-table" style="border-collapse:collapse; text-align:center;">
+  
+    <thead>
+        <tr style="background:#4aa0c5; color:white;">
+            <th rowspan="3" style="border:1px solid #bbb; padding:10px;">
+                <ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby>
+            </th>
+            <th colspan="2" rowspan="2" style="border:1px solid #bbb;">
+                <ruby>総<rt>tổng</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>達<rt>đạt</rt></ruby><ruby>得<rt>được</rt></ruby>
+            </th>
+            <th colspan="6" style="border:1px solid #bbb;">
+                <ruby>点<rt>điểm</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>遶<rt>theo</rt></ruby><ruby>曾<rt>từng</rt></ruby><ruby>項<rt>hạng</rt></ruby><ruby>目<rt>mục</rt></ruby><ruby>𤖸<rt>vừa</rt></ruby><ruby>点<rt>điểm</rt></ruby>
+            </th>
+        </tr>
+        <tr style="background:#4aa0c5; color:white;">
+            <th colspan="2" style="border:1px solid #bbb;">
+                <ruby>見<rt>kiến</rt></ruby><ruby>識<rt>thức</rt></ruby><ruby>言<rt>ngôn</rt></ruby><ruby>語<rt>ngữ</rt></ruby><br>
+                (<ruby>字<rt>tự</rt></ruby><ruby>喃<rt>nôm</rt></ruby>·<ruby>詞<rt>từ</rt></ruby><ruby>彙<rt>vựng</rt></ruby>·<ruby>語<rt>ngữ</rt></ruby><ruby>法<rt>pháp</rt></ruby>)
+            </th>
+            <th colspan="2" style="border:1px solid #bbb;">
+                <ruby>読<rt>đọc</rt></ruby><ruby>曉<rt>hiểu</rt></ruby>
+            </th>
+            <th colspan="2" style="border:1px solid #bbb;">
+                <ruby>𦖑<rt>nghe</rt></ruby><ruby>曉<rt>hiểu</rt></ruby>
+            </th>
+        </tr>
+        <tr style="background:#eaf3f7;">
+            <th style="border:1px solid #bbb;">
+                <ruby>範<rt style="color: black;">phạm</rt></ruby><ruby>囲<rt style="color: black;">vi</rt></ruby><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>数<rt style="color: black;">số</rt></ruby>
+            </th>
+            <th style="border:1px solid #bbb;">
+                <ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>杜<rt style="color: black;">đỗ</rt></ruby>
+            </th>
+            <th style="border:1px solid #bbb;">
+                <ruby>範<rt style="color: black;">phạm</rt></ruby><ruby>囲<rt style="color: black;">vi</rt></ruby><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>数<rt style="color: black;">số</rt></ruby>
+            </th>
+            <th style="border:1px solid #bbb;">
+                <ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>準<rt style="color: black;">chuẩn</rt></ruby>
+            </th>
+            <th style="border:1px solid #bbb;">
+                <ruby>範<rt style="color: black;">phạm</rt></ruby><ruby>囲<rt style="color: black;">vi</rt></ruby><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>数<rt style="color: black;">số</rt></ruby>
+            </th>
+            <th style="border:1px solid #bbb;">
+                <ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>準<rt style="color: black;">chuẩn</rt></ruby>
+            </th>
+            <th style="border:1px solid #bbb;">
+                <ruby>範<rt style="color: black;">phạm</rt></ruby><ruby>囲<rt style="color: black;">vi</rt></ruby><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>数<rt style="color: black;">số</rt></ruby>
+            </th>
+            <th style="border:1px solid #bbb;">
+                <ruby>点<rt style="color: black;">điểm</rt ></ruby><ruby>準<rt style="color: black;">chuẩn</rt></ruby>
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="border:1px solid #bbb; background:#eaf3f7;">V1</td>
+            <td style="border:1px solid #bbb;">0～200<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">120<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～40<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">19<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bbb; background:#eaf3f7;">V2</td>
+            <td style="border:1px solid #bbb;">0～200<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">120<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～40<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">19<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bbb; background:#eaf3f7;">V3</td>
+            <td style="border:1px solid #bbb;">0～200<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">120<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～40<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">19<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+    </tbody>
+</table>
+
+
+</div>
+</div>
+<table class="score-table" style="border-collapse:collapse; text-align:center; margin-top: 30px; width: 100%;">
+    <thead>
+        <tr style="background:#4aa0c5; color:white;">
+            <th rowspan="3" style="border:1px solid #bbb; padding:10px;">
+                <ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby>
+            </th>
+            <th colspan="2" rowspan="2" style="border:1px solid #bbb;">
+                <ruby>総<rt>tổng</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>達<rt>đạt</rt></ruby><ruby>得<rt>được</rt></ruby>
+            </th>
+            <th colspan="4" style="border:1px solid #bbb;">
+                <ruby>点<rt>điểm</rt></ruby><ruby>数<rt>số</rt></ruby><ruby>遶<rt>theo</rt></ruby><ruby>曾<rt>từng</rt></ruby><ruby>項<rt>hạng</rt></ruby><ruby>目<rt>mục</rt></ruby><ruby>𤖸<rt>vừa</rt></ruby><ruby>点<rt>điểm</rt></ruby>
+            </th>
+        </tr>
+        <tr style="background:#4aa0c5; color:white;">
+            <th colspan="2" style="border:1px solid #bbb;">
+                <ruby>見<rt>kiến</rt></ruby><ruby>識<rt>thức</rt></ruby><ruby>言<rt>ngôn</rt></ruby><ruby>語<rt>ngữ</rt></ruby>·<ruby>読<rt>đọc</rt></ruby><ruby>曉<rt>hiểu</rt></ruby><br>
+                (<ruby>字<rt>tự</rt></ruby><ruby>喃<rt>nôm</rt></ruby>·<ruby>詞<rt>từ</rt></ruby><ruby>彙<rt>vựng</rt></ruby>·<ruby>語<rt>ngữ</rt></ruby><ruby>法<rt>pháp</rt></ruby>·<ruby>読<rt>đọc</rt></ruby><ruby>曉<rt>hiểu</rt></ruby>)
+            </th>
+            <th colspan="2" style="border:1px solid #bbb;">
+                <ruby>𦖑<rt>nghe</rt></ruby><ruby>曉<rt>hiểu</rt></ruby>
+            </th>
+        </tr>
+        <tr style="background:#eaf3f7;">
+            <th style="border:1px solid #bbb;"><ruby>範<rt style="color: black;">phạm</rt></ruby><ruby>囲<rt style="color: black;">vi</rt></ruby><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>数<rt style="color: black;">số</rt></ruby></th>
+            <th style="border:1px solid #bbb;"><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>杜<rt style="color: black;">đỗ</rt></ruby></th>
+            <th style="border:1px solid #bbb;"><ruby>範<rt style="color: black;">phạm</rt></ruby><ruby>囲<rt style="color: black;">vi</rt></ruby><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>数<rt style="color: black;">số</rt></ruby></th>
+            <th style="border:1px solid #bbb;"><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>準<rt style="color: black;">chuẩn</rt></ruby></th>
+            <th style="border:1px solid #bbb;"><ruby>範<rt style="color: black;">phạm</rt></ruby><ruby>囲<rt style="color: black;">vi</rt></ruby><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>数<rt style="color: black;">số</rt></ruby></th>
+            <th style="border:1px solid #bbb;"><ruby>点<rt style="color: black;">điểm</rt></ruby><ruby>準<rt style="color: black;">chuẩn</rt></ruby></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td style="border:1px solid #bbb; background:#eaf3f7;">V4</td>
+            <td style="border:1px solid #bbb;">0～200<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">100<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～120<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">48<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bbb; background:#eaf3f7;">V5</td>
+            <td style="border:1px solid #bbb;">0～200<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">100<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～120<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">48<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+        <tr>
+            <td style="border:1px solid #bbb; background:#eaf3f7;">V6</td>
+            <td style="border:1px solid #bbb;">0～200<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">100<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～120<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">48<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">0～80<ruby>点<rt>điểm</rt></ruby></td>
+            <td style="border:1px solid #bbb;">29<ruby>点<rt>điểm</rt></ruby></td>
+        </tr>
+    </tbody>
+</table>
+</table>
+<p>
+            ※ <ruby>於<rt>Ở</rt></ruby><ruby>各<rt>các</rt></ruby><ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby> V1-V3 <ruby>和<rt>và</rt></ruby> V4-V6，<ruby>各<rt>các</rt></ruby><ruby>份<rt>phần</rt></ruby><ruby>并<rt>tính</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>𪜀<rt>là</rt></ruby><ruby>恪<rt>khác</rt></ruby><ruby>饒<rt>nhau</rt></ruby>。<ruby>点<rt>Điểm</rt></ruby><ruby>杜<rt>đỗ</rt></ruby><ruby>和<rt>và</rt></ruby><ruby>点<rt>điểm</rt></ruby><ruby>準<rt>chuẩn</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>曾<rt>từng</rt></ruby><ruby>級<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>現<rt>hiện</rt></ruby><ruby>中<rt>trong</rt></ruby><ruby>版<rt>bản</rt></ruby><ruby>𨑜<rt>dưới</rt></ruby><ruby>低<rt>đây</rt></ruby>。
+        </p>
+        <div class="article-content" style="color: #4e4e4e;">
+<div class="section-header">
+<div class="red-dots">
+<div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div>
+</div>
+<div class="header-title">
+<ruby>分類点遶級度和範囲点<rt>Phân loại điểm theo cấp độ và phạm vi điểm</rt></ruby>
+</div>
+
+</div>
+<p>
+            <ruby>結<rt>Kết</rt></ruby><ruby>果<rt>quả</rt></ruby><ruby>杜<rt>đỗ</rt></ruby>/ <ruby>跌<rt>trượt</rt></ruby> <ruby>𠱊<rt>sẽ</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>察<rt>xét</rt></ruby><ruby>遶<rt>theo</rt></ruby><ruby>曾<rt>từng</rt></ruby><ruby>急<rt>cấp</rt></ruby><ruby>度<rt>độ</rt></ruby>. <ruby>仍<rt>Những</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>達<rt>đạt</rt></ruby><ruby>要<rt>yêu</rt></ruby><ruby>求<rt>cầu</rt></ruby><ruby>𠱊<rt>sẽ</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>給<rt>cấp</rt></ruby><ruby>証<rt>chứng</rt></ruby><ruby>認<rt>nhận</rt></ruby><ruby>能<rt>năng</rt></ruby><ruby>力<rt>lực</rt></ruby><ruby>㗂<rt>tiếng</rt></ruby><ruby>越<rt>Việt</rt></ruby>(VLET).
+        </p>
+        <p>
+            <ruby>対<rt>Đối</rt></ruby><ruby>𠇍<rt>với</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby>, <ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>覘<rt>xem</rt></ruby><ruby>結<rt>kết</rt></ruby><ruby>果<rt>quả</rt></ruby><ruby>𨑗<rt>trên</rt></ruby><ruby>系<rt>hệ</rt></ruby><ruby>統<rt>thống</rt></ruby><ruby>𡢐<rt>sau</rt></ruby><ruby>欺<rt>khi</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>𤖸<rt>chấm</rt></ruby><ruby>点<rt>điểm</rt></ruby>. <ruby>仍<rt>Những</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>杜<rt>đỗ</rt></ruby><ruby>𠱊<rt>sẽ</rt></ruby><ruby>得<rt>được</rt></ruby><ruby>給<rt>cấp</rt></ruby><ruby>証<rt>chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby><ruby>電<rt>điện</rt></ruby><ruby>子<rt>tử</rt></ruby>(E-certificate).
+        </p>
+        <p>
+            <ruby>証<rt>Chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby><ruby>電<rt>điện</rt></ruby><ruby>子<rt>tử</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>体<rt>thể</rt></ruby><ruby>載<rt>tải</rt></ruby><ruby>𠖈<rt>về</rt></ruby><ruby> hoặc <rt>hoặc</rt></ruby><ruby>確<rt>xác</rt></ruby><ruby>明<rt>minh</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby>, <ruby>和<rt>và</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>碼<rt>mã</rt></ruby><ruby>確<rt>xác</rt></ruby><ruby>実<rt>thực</rt></ruby><ruby>抵<rt>để</rt></ruby><ruby>検<rt>kiểm</rt></ruby><ruby>查<rt>tra</rt></ruby><ruby>性<rt>tính</rt></ruby><ruby>合<rt>hợp</rt></ruby><ruby>例<rt>lệ</rt></ruby>.
+          </p>
+<div class="section-header">
+<div class="red-dots">
+<div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div>
+</div>
+<div class="header-title">
+<ruby>覘結果<rt>xem kết quả</rt></ruby>
+</div>
+</div>
+<div class="container-v2">
+        
+        <div class="section-v2">
+            <div class="title-v2"><span class="dot-v2"></span>V1 V2 V3</div>
+            
+            <table class="table-main-v2">
+                <tr>
+                    <th colspan="3">
+                        <div class="label-ja-v2">得点区分別得点</div>
+                        <div class="label-en-v2">Scores by Scoring Section</div>
+                    </th>
+                    <th rowspan="2" style="width: 20%;">
+                        <div class="label-ja-v2">総合得点</div>
+                        <div class="label-en-v2">Total Score</div>
+                    </th>
+                </tr>
+                <tr>
+                    <th class="border-red-v2" style="width: 40%;">
+                        <div class="label-ja-v2">言語知識（字喃・語彙・語法）</div>
+                        <div class="label-en-v2">Language Knowledge (Vocabulary/Grammar)</div>
+                    </th>
+                    <th style="width: 20%;">
+                        <div class="label-ja-v2">読曉</div>
+                        <div class="label-en-v2">Reading</div>
+                    </th>
+                    <th style="width: 20%;">
+                        <div class="label-ja-v2">𦖑曉</div>
+                        <div class="label-en-v2">Listening</div>
+                    </th>
+                </tr>
+                <tr>
+                    <td class="border-red-v2"><span class="score-num-v2">３０</span> <span class="slash-v2">/ ４０</span></td>
+                    <td><span class="score-num-v2">４０</span> <span class="slash-v2">/ ８０</span></td>
+                    <td><span class="score-num-v2">５０</span> <span class="slash-v2">/ ８０</span></td>
+                    <td><span class="score-total-v2">１２０</span> <span class="slash-v2">/ １８０</span></td>
+                </tr>
+            </table>
+
+            <div class="arrow-v2" style="width: 40%;">▼</div>
+
+            <div style="text-align: center; font-size: 12px; margin-bottom: 5px;">通信参考 Reference Information</div>
+
+            <div class="ref-container-v2">
+                <div class="ref-box-v2 border-red-v2" style="flex: 1.5;">
+                    <div class="ref-header-v2">
+                        <div class="label-ja-v2">比例正確 <span class="circle-num-v2">1</span></div>
+                        <div class="label-en-v2">Percentage of Correct Responses</div>
+                    </div>
+                    <table class="inner-table-v2">
+                        <tr style="height: 40px; font-size: 12px; font-weight: bold;">
+                            <td>字喃・語彙<br><span class="label-en-v2">Vocabulary</span></td>
+                            <td>語法<br><span class="label-en-v2">Grammar</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-size: 28px; font-weight: bold;">G</td>
+                            <td style="font-size: 28px; font-weight: bold;">T</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="ref-box-v2">
+                    <div class="ref-header-v2">
+                        <div class="label-ja-v2">次項份百 <span class="circle-num-v2">2</span></div>
+                        <div class="label-en-v2">Percentile Rank</div>
+                    </div>
+                    <div class="ref-content-v2">７１．６</div>
+                </div>
+
+                <div class="ref-box-v2">
+                    <div class="ref-header-v2">
+                        <div class="label-ja-v2">級度CEFR <span class="circle-num-v2">3</span></div>
+                        <div class="label-en-v2">CEFR Level (Linguistic, Reception)</div>
+                    </div>
+                    <div class="ref-content-v2">Ｃ１</div>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px dashed #ccc; margin: 40px 0;">
+
+        <div class="section-v2">
+            <div class="title-v2"><span class="dot-v2"></span>V4 V5 V6</div>
+            
+            <table class="table-main-v2">
+                <tr>
+                    <th colspan="2">
+                        <div class="label-ja-v2">得点区分別得点</div>
+                        <div class="label-en-v2">Scores by Scoring Section</div>
+                    </th>
+                    <th rowspan="2" style="width: 20%;">
+                        <div class="label-ja-v2">総合得点</div>
+                        <div class="label-en-v2">Total Score</div>
+                    </th>
+                </tr>
+                <tr>
+                    <th class="border-red-v2" style="width: 60%;">
+                        <div class="label-ja-v2">言語知識（字喃・語彙・語法）・読曉</div>
+                        <div class="label-en-v2">Language Knowledge (Vocabulary/Grammar) · Reading</div>
+                    </th>
+                    <th style="width: 20%;">
+                        <div class="label-ja-v2">𦖑曉</div>
+                        <div class="label-en-v2">Listening</div>
+                    </th>
+                </tr>
+                <tr>
+                    <td class="border-red-v2"><span class="score-num-v2">８０</span> <span class="slash-v2">/ １２０</span></td>
+                    <td><span class="score-num-v2">４０</span> <span class="slash-v2">/ ６０</span></td>
+                    <td><span class="score-total-v2">１２０</span> <span class="slash-v2">/ １８０</span></td>
+                </tr>
+            </table>
+
+            <div class="arrow-v2" style="width: 60%;">▼</div>
+
+            <div style="text-align: center; font-size: 12px; margin-bottom: 5px;">通信参考 Reference Information</div>
+
+            <div class="ref-container-v2">
+                <div class="ref-box-v2 border-red-v2" style="flex: 2;">
+                    <div class="ref-header-v2">
+                        <div class="label-ja-v2">正答率 <span class="circle-num-v2">1</span></div>
+                        <div class="label-en-v2">Percentage of Correct Responses</div>
+                    </div>
+                    <table class="inner-table-v2">
+                        <tr style="height: 40px; font-size: 12px; font-weight: bold;">
+                            <td>字喃・語彙<br><span class="label-en-v2">Vocabulary</span></td>
+                            <td>語法<br><span class="label-en-v2">Grammar</span></td>
+                            <td>読曉<br><span class="label-en-v2">Reading</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-size: 28px; font-weight: bold;">G</td>
+                            <td style="font-size: 28px; font-weight: bold;">T</td>
+                            <td style="font-size: 28px; font-weight: bold;">G</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="ref-box-v2">
+                    <div class="ref-header-v2">
+                        <div class="label-ja-v2">パーセンタイル順位 <span class="circle-num-v2">2</span></div>
+                        <div class="label-en-v2">Percentile Rank</div>
+                    </div>
+                    <div class="ref-content-v2">６５．７</div>
+                </div>
+
+                <div class="ref-box-v2">
+                    <div class="ref-header-v2">
+                        <div class="label-ja-v2">CEFRレベル <span class="circle-num-v2">3</span></div>
+                        <div class="label-en-v2">CEFR Level</div>
+                    </div>
+                    <div class="ref-content-v2">Ａ１</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+        </div>
+</div>
+
+
+<footer class="jlpt-footer">
+    <div class="footer-links">
+      |   <a href="#">政策張WEB</a> | 
+        <a href="#">政策保密</a> | 
+        <a href="#">初図張WEB</a> | 
+        <a href="#">名目連結</a>| 
+    </div>
+
+    <div class="footer-desc">
+       <ruby> 張㖠𪜀張正式𧵑期試打價能力㗂越, 得財助𤳄院翰林院科学社会越南和協会発展邦交越南。<rt>Trang này là trang chính thức của kỳ thi đánh giá năng lực tiếng việt được tài trợ bởi hàn lâm viện khoa học xã hội và hiệp hội phát triển bang giao việt nam</rt></ruby>
+    </div>
+
+    <div class="footer-logos">
+        <div class="org">
+            <img src="../pik/logo2.png" >
+        </div>
+        <div class="org">
+            <img src="../pik/logo4.png">
+        </div>
+    </div>
+
+    <div class="copyright">
+        Copyright © 2012 Vietnam Association for Foreign Affairs Development / Vietnam Academy of Social Sciences
+    </div>
+</footer>
+
+</body>
+</html>

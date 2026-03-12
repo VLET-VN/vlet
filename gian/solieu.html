@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>期試打價能力㗂越</title>
+      <link rel="stylesheet" href="../style.css" />
+    <style>/* 容器：確保左右兩欄並排 */
+.main-content-wrapper {
+    display: flex;
+    max-width: 960px;
+    margin: 20px auto;
+    gap: 30px;
+}
+
+/* --- 側邊欄樣式 --- */
+/* 側邊欄容器 */
+.inner-sidebar {
+    flex: 0 0 260px; /* 固定 300px，不放大也不縮小 */
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+}
+/* --- 選單區 (斜紋背景 + 紅圖示) --- */
+.side-menu {
+  font-family: 'HanNomGothic', serif;
+    list-style: none;
+    padding: 0;
+    font-weight: 400;
+    margin: 0;
+}
+
+.side-menu li {
+    border-top: 1px solid #ddd;
+}
+
+.side-menu a {
+    display: block;
+    padding: 15px 15px 15px 40px;
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    /* 極淺斜紋背景 */
+    background: repeating-linear-gradient(
+        45deg,
+        #fcfcfc,
+        #fcfcfc 4px,
+        #ffffff 4px,
+        #ffffff 8px
+    );
+}
+
+
+.article-content p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+.article-content {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .page-article {
+
+            font-family: 'HanNomGothic', serif;
+        }
+
+
+.side-menu a:hover {
+    background: #f0f0f0;
+}
+.side-menu a.active-item {
+    background: #f0f0f0 !important; /* 強制常駐背景色 */
+    font-weight: bold;              /* 增加粗體區隔 */
+}
+/* --- 考試日期區 (底部區塊) --- */
+.exam-date-box {
+  margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.exam-header {
+    background: #0051e6;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    padding-top: 14px;
+    padding-bottom: 8px;
+    font-weight: bold;
+    /* 這裡也可以加斜紋 */
+    background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0, rgba(255,255,255,0.1) 2px, transparent 2px, transparent 4px);
+}
+
+.exam-body {
+    padding: 15px;
+    font-size: 14px;
+}
+
+.exam-body p { margin: 8px 0; }
+.exam-body strong { color: #007fe6; font-size: 16px; }
+
+.exam-footer {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    font-size: 12px;
+    color: #666;
+}
+/* 頂部 01 區塊 */
+.page-title-badge {
+    border: 1px solid #ddd;
+    border-bottom: none;
+    padding: 15px;
+    position: relative;
+    border-radius: 8px 8px 0 0; /* 上方圓角 */
+}
+
+.page-title-badge .num {
+    background-color: #1e73be; /* 桃紅色圓圈 */
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 50% 50% 50% 0;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* 橘色漸層橫條 */
+.orange-bar {
+    height: 8px;
+    background: linear-gradient(90deg, #ff9900 0%, #ff9900 50%, transparent 100%);
+    margin-top: 10px;
+}
+
+/* 選單清單 */
+.side-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+}
+
+.side-menu li {
+    border: 1px solid #ddd; /* 灰色線條 */
+    margin-bottom: -1px; /* 防止雙線條 */
+    background: #fdfdfd;
+}
+
+.side-menu li:last-child {
+    border-radius: 0 0 8px 8px; /* 下方圓角 */
+}
+
+.side-menu a {
+    display: block;
+    padding: 15px 10px 15px 35px; /* 為圖示留空間 */
+    text-decoration: none;
+    font-size: 14px;
+    position: relative;
+    /* 斜紋背景效果 */
+    background-image: repeating-linear-gradient(
+        45deg,
+        #f9f9f9,
+        #f9f9f9 5px,
+        
+        #ffffff 5px,
+        #ffffff 10px
+    );
+    
+}
+.flow{
+width:100%;
+margin:auto;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.intro-text {
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.blue-box {
+    background-color: #e3fdf9; 
+    border: 5px solid #d0d6e0;
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* 箭頭樣式 */
+.arrow-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 0;
+}
+
+.arrow {
+    color: #ccc;
+    font-size: 24px;
+}
+
+/* 按鈕網格 */
+.button-grid {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+}
+
+.card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #555;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    padding: 15px;
+    background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    border-color: #bbb;
+    transform: translateY(-2px);
+}
+
+.red-icon {
+    background-color: #e60012; /* 標誌性的紅色 */
+    color: white;
+    font-size: 10px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    margin-right: 12px;
+}
+.timeline-container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            border-left: 3px solid #1c52b7;
+            padding-left: 30px;
+        }
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -40.05px;
+            top: 10px;
+            width: 12px;
+            height: 12px;
+            background-color: #1c52b7;
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+        .year-label {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #1c45b7;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .event-desc {
+            text-align: justify;
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffffff 0%, #f7f7f7 100%);
+            border: 1px solid #dcdcdc;
+            padding: 8px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            margin-top: 40px;
+        }
+.red-dots {
+            display: grid;
+            grid-template-columns: repeat(2, 6px);
+            grid-gap: 3px;
+            margin-right: 12px;
+        }
+.dot {
+            width: 6px;
+            height: 6px;
+            background-color: #006be6; /* JLPT 專屬紅色 */
+        }
+.card-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content small {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.card-content .title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.footer-note {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #444;
+}
+.step{
+border:4px solid #ccc;
+padding:20px;
+margin:20px 0;
+text-align:left;
+}
+
+.arrow{
+width:0;
+height:0;
+border-left:30px solid transparent;
+border-right:30px solid transparent;
+border-top:30px solid #cfcfcf;
+margin:0 auto;
+}
+
+.title{
+font-weight:bold;
+}
+
+.small{
+font-size:14px;
+margin-top:10px;
+}
+.side-menu a:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/* 紅色播放圖示 */
+.side-menu a::before {
+    content: '▶';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #1e73be;
+    font-size: 12px;
+}
+
+th, td {
+            border: 1px solid #ccc;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+/* 滑鼠經過效果 */
+.side-menu a:hover {
+    background-image: none;
+    background-color: #f0f0f0;
+}
+/* 照片限制：確保側邊欄圖片不會爆開 */
+.sidebar-image-box img {
+    width: 100%;    /* 寬度百分之百跟隨側邊欄 */
+    max-width: 280px; 
+    height: auto;
+    border: 1px solid #ccc;
+    margin-top: 20px;
+}
+
+.page-title-badge {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-top: 5px solid #1e73be; /* 頂部紅條 */
+}
+
+/* --- 右側內容樣式 --- */
+.page-article {
+    min-width: 0; /* 防止 Flex 子元素溢出 */
+    flex-grow: 1; /* 自動填滿剩餘空間 */
+}
+
+.article-header img {
+    /* 圓角設定，數值越大越圓 */
+    border-radius: 5px; 
+    
+    /* 灰色線條：実線、1像素寬、顏色為中灰色 */
+    border: 1px solid #ccc; 
+    
+    /* 確保圖片適應容器 */
+    max-width: 100%;
+    height: auto;
+    display: block; /* 消除圖片下方微小間隙 */
+}
+
+.grid-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 兩欄並排 */
+    gap: 40px 20px; /* 上下與左右間距 */
+}
+
+.step-title{
+    font-size:20px;
+    color: #021a00;
+}
+.info-block h3 {
+    color: #005599;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 5px;
+    font-size: 16px;
+}</style>
+</head>
+<body>
+<header class="jlpt-header">
+<div class="header-top">
+  <a href="../index.html">
+    <div class="row-logo">
+      <img src="../pik/vlet.png" alt="JLPT Logo" class="main-logo">
+    </div>
+     </a>
+    <div class="row-utils">
+      <div class="lang-links">
+      <span class="divider">|</span>
+      <a href="#">English</a>
+      <span class="divider">|</span>
+      <a href="../index.html">字喃繁体</a>
+      <span class="divider">|</span>
+      <a href="#">繁體中文</a>
+    </div>
+      <div class="search-controls">
+        | <a href="../index.html">HOME</a> | 
+        <div class="search-box">
+          <input type="text" placeholder="Google 提供">
+          <button class="search-btn">尋斂</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-grid">
+    <a href="VLET.html" class="nav-item" ><ruby>期試打價能力㗂越𪜀咦<rt >Kỳ thi đánh giá năng lực tiếng việt là gì</rt></ruby></a>
+    <a href="TT.html" class="nav-item"><ruby>実施期試和通報結果<rt>Thực thi kỳ thi và thông báo kết quả</rt></ruby></a>
+    <a href="QQ.html" class="nav-item"><ruby>規程手続預試<rt >Quy trình thủ tục dự thi</rt></ruby></a>
+    <a href="#" class="nav-item"><ruby>参預直線<rt>Tham dự trực tuyến</rt></ruby></a>
+    <a href="SV.html" class="nav-item"><ruby>向引撝冊和材料<rt>Hướng dẫn về sách và tài liệu</rt></ruby></a>
+    <a href="kithi.html" class="nav-item"  ><ruby>発行証紙期試<rt >Phát hành chứng chỉ kỳ thi</rt></ruby></a>
+    <a href="solieu.html" class="nav-item" style="  background: #1e73be; color: white;"><ruby>数料統計<rt style="color: white;">Số liệu thống kê</rt></ruby></a>
+    <a href="cauhoi.html" class="nav-item"><ruby>句𠳨常﨤<rt>Câu hỏi thường gắp</rt></ruby></a>
+  </nav>
+</header>
+<div class="main-content-wrapper">
+    <aside class="inner-sidebar">
+        <div class="page-title-badge">
+            <span class="num">07</span>
+            <div class="title-text">
+                <ruby>数料統計<rt>Số liệu thống kê</rt></ruby>
+            </div>
+            <div class="orange-bar"></div>
+        </div>
+
+        <ul class="side-menu">
+            <li><a href="solieu.html"  class="active-item"><ruby>数料統計<rt>Số liệu thống kê</rt></ruby></a></li>
+            <li><a href="solieu1.html"><ruby>数料統計中過去<rt>Số liệu thống kê trong qua khứ</rt></ruby></a></li>
+        </ul>
+
+        <div class="exam-date-box">
+        <div class="exam-header">
+            <ruby>連絡班組職<rt>liên lạc ban tổ chức</rt></ruby>
+        </div>
+        <div class="exam-body">
+            <p>TEL：03-688-019</p>
+            <p>Mail：vletbantochuc@vlpt.vn</p>
+            <div class="exam-footer" style="font-family: 'HanNomGothic', serif; font-size: 13px;">
+                <p>・𪵯役𠓨9:00-18:00次二𦤾次六行旬(外除仍日礼)</p>
+            </div>
+        </div>
+    </div>
+    </aside>
+    
+    <article class="page-article">
+      <div class="article-header">
+        
+              <img src="../pik/SL.png" style="width: 100%; height: auto;">
+      </div>
+          <div class="section-header">
+        
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>数量人預試遶曾年<rt>số lượng người dự thi theo từng năm </rt>(2012-2026)
+        </div>
+        
+    </div>
+              <img src="../pik/so.png" style="width: 100%; height: auto;padding-top: 50px;">
+              <div class="timeline-container">
+
+    <div class="timeline-item">
+        <span class="year-label">2017 — 2018</span>
+        <div class="event-desc">
+            <ruby>打<rt>Đánh</rt></ruby><ruby>酉<rt>dấu</rt></ruby><ruby>𨀈<rt>bước</rt></ruby><ruby>進<rt>tiến</rt></ruby><ruby>越<rt>vượt</rt></ruby><ruby>堛<rt>bậc</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>欺<rt>khi</rt></ruby><ruby>數<rt>số</rt></ruby><ruby>量<rt>lượng</rt></ruby><ruby>胡<rt>hồ</rt></ruby><ruby>初<rt>sơ</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>既<rt>ký</rt></ruby>﹝2017﹞<ruby>吧<rt>và</rt></ruby><ruby>數<rt>số</rt></ruby><ruby>量<rt>lượng</rt></ruby><ruby>施<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>食<rt>thực</rt></ruby><ruby>蔽<rt>tế</rt></ruby><ruby>預<rt>dự</rt></ruby><ruby>試<rt>thi</rt></ruby>﹝2018﹞<ruby>路<rt>lộ</rt></ruby><ruby>頭<rt>đầu</rt></ruby><ruby>先<rt>tiên</rt></ruby><ruby>越<rt>vượt</rt></ruby><ruby>仰<rt>ngưỡng</rt></ruby> 1 <ruby>兆<rt>triệu</rt></ruby><ruby>辣<rt>lượt</rt></ruby><ruby>倘<rt>thẳng</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <span class="year-label">2020</span>
+        <div class="event-desc">
+            <ruby>由<rt>Do</rt></ruby><ruby>影<rt>ảnh</rt></ruby><ruby>響<rt>hưởng</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>大<rt>đại</rt></ruby><ruby>疫<rt>dịch</rt></ruby> COVID-19，<ruby>期<rt>kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>集<rt>tập</rt></ruby><ruby>中<rt>trung</rt></ruby><ruby>𠓨<rt>vào</rt></ruby><ruby>月<rt>tháng</rt></ruby> 7 <ruby>㐌<rt>đã</rt></ruby><ruby>被<rt>bị</rt></ruby><ruby>毀<rt>hủy</rt></ruby><ruby>補<rt>bỏ</rt></ruby><ruby>𨑗<rt>trên</rt></ruby><ruby>範<rt>phạm</rt></ruby><ruby>圍<rt>vi quy</rt></ruby><ruby>全<rt>toàn</rt></ruby><ruby>球<rt>cầu</rt></ruby>。<ruby>𥄮<rt>Để</rt></ruby><ruby>担<rt>đảm</rt></ruby><ruby>保<rt>bảo</rt></ruby><ruby>權<rt>quyền</rt></ruby><ruby>利<rt>lợi</rt></ruby><ruby>渚<rt>cho</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby>，VLET <ruby>㐌<rt>đã</rt></ruby><ruby>正<rt>chính</rt></ruby><ruby>式<rt>thức</rt></ruby><ruby>展<rt>triển</rt></ruby><ruby>開<rt>khai</rt></ruby><ruby>形<rt>hình</rt></ruby><ruby>式<rt>thức</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>直<rt>trực</rt></ruby><ruby>線<rt>tuyến</rt></ruby>﹝Online Exam﹞<ruby>自<rt>từ</rt></ruby><ruby>年<rt>năm</rt></ruby><ruby>㖠<rt>này</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <span class="year-label">2023</span>
+        <div class="event-desc">
+            <ruby>𡢐<rt>Sau</rt></ruby><ruby>階<rt>giai</rt></ruby><ruby>段<rt>đoạn</rt></ruby><ruby>復<rt>phục</rt></ruby><ruby>回<rt>hồi</rt></ruby><ruby>後<rt>hậu</rt></ruby><ruby>大<rt>đại</rt></ruby><ruby>疫<rt>dịch</rt></ruby>﹝2020–2022﹞，<ruby>數<rt>số</rt></ruby><ruby>量<rt>lượng</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>㐌<rt>đã</rt></ruby><ruby>𢮿<rt>hồi</rt></ruby><ruby>𨔾<rt>phục</rt></ruby><ruby>又<rt>lại</rt></ruby><ruby>固<rt>có</rt></ruby><ruby>增<rt>tăng</rt></ruby><ruby>長<rt>trưởng</rt></ruby><ruby>猛<rt>mạnh</rt></ruby><ruby>瑪<rt>mẽ</rt></ruby>，<ruby>𠞺<rt>lần</rt></ruby><ruby>頭<rt>đầu</rt></ruby><ruby>越<rt>vượt</rt></ruby><ruby>榾<rt>mốc</rt></ruby><ruby>𡉿<rt>gần</rt></ruby> 1 <ruby>兆<rt>triệu</rt></ruby><ruby>人<rt>người</rt></ruby>。
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <span class="year-label">2025</span>
+        <div class="event-desc">
+            <ruby>期<rt>Kỳ</rt></ruby><ruby>試<rt>thi</rt></ruby><ruby>確<rt>xác</rt></ruby><ruby>立<rt>lập</rt></ruby><ruby>紀<rt>kỷ</rt></ruby><ruby>錄<rt>lục</rt></ruby><ruby>㵋<rt>mới</rt></ruby><ruby>中<rt>trong</rt></ruby><ruby>歷<rt>lịch</rt></ruby><ruby>史<rt>sử</rt></ruby><ruby>𠇍<rt>với</rt></ruby><ruby>総<rt>tổng</rt></ruby><ruby>共<rt>cộng</rt></ruby> 1,45 <ruby>兆<rt>triệu</rt></ruby><ruby>試<rt>thí</rt></ruby><ruby>生<rt>sinh</rt></ruby><ruby>登<rt>đăng</rt></ruby><ruby>記<rt>ký</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>預<rt>dự</rt></ruby><ruby>𨑗<rt>trên</rt></ruby><ruby>全<rt>toàn</rt></ruby><ruby>世<rt>thế</rt></ruby><ruby>界<rt>giới</rt></ruby>，<ruby>肯<rt>khẳng</rt></ruby><ruby>定<rt>định</rt></ruby><ruby>位<rt>vị</rt></ruby><ruby>勢<rt>thế</rt></ruby><ruby>和<rt>và</rt></ruby><ruby>威<rt>uy</rt></ruby><ruby>信<rt>tín</rt></ruby><ruby>日<rt>ngày</rt></ruby><ruby>𪨈<rt>càng</rt></ruby><ruby>高<rt>cao</rt></ruby><ruby>𧵑<rt>của</rt></ruby><ruby>証<rt>chứng</rt></ruby><ruby>紙<rt>chỉ</rt></ruby> VLET。
+        </div>
+    </div>
+    </div>
+    <div class="section-header">
+        
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+            <ruby>属性𧵑人参預<rt>thuộc tính của người tham dự</rt>VLET</ruby>
+        </div>
+        
+    </div>
+    <img src="../pik/ddff.png" style="width: 100%; height: auto;">
+    ・<ruby>統計年<rt>thông kê năm</rt>2025-考察:WHY VLET?</ruby>
+        
+        <div class="section-header">
+        
+        <div class="red-dots">
+            <div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="header-title">
+           <ruby>理<rt>Lý</rt></ruby><ruby>由<rt>do</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>加<rt>gia</rt></ruby>
+        </div>
+        
+    </div>
+    <table>
+    <thead>
+        <tr>
+            <th width="8%" class="text-center">畳項</th>
+            <th width="72%"><ruby>理<rt>Lý</rt></ruby><ruby>由<rt>do</rt></ruby><ruby>参<rt>tham</rt></ruby><ruby>加<rt>gia</rt></ruby></th>
+            <th width="20%" class="text-right">比例 (%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td class="text-center">1</td>
+            <td><ruby>察<rt>Xét</rt></ruby><ruby>選<rt>tuyển</rt></ruby><ruby>大<rt>đại</rt></ruby><ruby>学<rt>học</rt></ruby> / <ruby>転<rt>chuyển</rt></ruby><ruby>級<rt>cấp</rt></ruby></td>
+            <td class="text-right">18.7%</td>
+        </tr>
+        <tr>
+            <td class="text-center">2</td>
+            <td><ruby>服<rt>Phục</rt></ruby><ruby>務<rt>vụ</rt></ruby><ruby>尋<rt>tìm</rt></ruby><ruby>役<rt>việc</rt></ruby> & <ruby>応<rt>ứng</rt></ruby><ruby>選<rt>tuyển</rt></ruby></td>
+            <td class="text-right">16.2%</td>
+        </tr>
+        <tr>
+            <td class="text-center">3</td>
+            <td><ruby>耽<rt>Đam</rt></ruby><ruby>迷<rt>mê</rt></ruby><ruby>言<rt>ngôn</rt></ruby><ruby>語<rt>ngữ</rt></ruby> & <ruby>文<rt>văn</rt></ruby><ruby>化<rt>hóa</rt></ruby></td>
+            <td class="text-right">13.4%</td>
+        </tr>
+        <tr>
+            <td class="text-center">4</td>
+            <td><ruby>拓<rt>Mở</rt></ruby><ruby>高<rt>cao</rt></ruby><ruby>機<rt>cơ</rt></ruby><ruby>会<rt>hội</rt></ruby><ruby>昇<rt>thăng</rt></ruby><ruby>進<rt>tiến</rt></ruby></td>
+            <td class="text-right">11.9%</td>
+        </tr>
+        <tr>
+            <td class="text-center">5</td>
+            <td><ruby>打<rt>Đánh</rt></ruby><ruby>價<rt>giá</rt></ruby><ruby>程<rt>trình</rt></ruby><ruby>度<rt>độ</rt></ruby><ruby>現<rt>hiện</rt></ruby><ruby>在<rt>tại</rt></ruby></td>
+            <td class="text-right">9.6%</td>
+        </tr>
+        <tr>
+            <td class="text-center">6</td>
+            <td><ruby>完<rt>Hoàn</rt></ruby><ruby>成<rt>thành</rt></ruby><ruby>條<rt>điều</rt></ruby><ruby>件<rt>kiện</rt></ruby><ruby>卒<rt>tốt</rt></ruby><ruby>業<rt>nghiệp</rt></ruby></td>
+            <td class="text-right">8.3%</td>
+        </tr>
+        <tr>
+            <td class="text-center">7</td>
+            <td><ruby>要<rt>Yêu</rt></ruby><ruby>求<rt>cầu</rt></ruby><ruby>自<rt>tự</rt></ruby><ruby>営<rt>doanh</rt></ruby><ruby>業<rt>nghiệp</rt></ruby></td>
+            <td class="text-right">7.1%</td>
+        </tr>
+        <tr>
+            <td class="text-center">8</td>
+            <td><ruby>準<rt>Chuẩn</rt></ruby><ruby>備<rt>bị</rt></ruby><ruby>糊<rt>hồ</rt></ruby><ruby>疋<rt>sơ</rt></ruby><ruby>遊<rt>du</rt></ruby><ruby>学<rt>học</rt></ruby></td>
+            <td class="text-right">6.4%</td>
+        </tr>
+        <tr>
+            <td class="text-center">9</td>
+            <td><ruby>錬<rt>Luyện</rt></ruby><ruby>練<rt>tập</rt></ruby><ruby>智<rt>trí</rt></ruby><ruby>脳<rt>não</rt></ruby> & <ruby>試<rt>thử</rt></ruby><ruby>適<rt>thách</rt></ruby></td>
+            <td class="text-right">4.5%</td>
+        </tr>
+        <tr>
+            <td class="text-center">10</td>
+            <td><ruby>交<rt>Giao</rt></ruby><ruby>流<rt>lưu</rt></ruby><ruby>結<rt>kết</rt></ruby><ruby>𦀼<rt>nối</rt></ruby><ruby>共<rt>cộng</rt></ruby><ruby>同<rt>đồng</rt></ruby></td>
+            <td class="text-right">3.9%</td>
+        </tr>
+        <tr class="total-row">
+            <td colspan="2">総共</td>
+            <td class="text-right">100.00%</td>
+        </tr>
+    </tbody>
+</table>
+
+    </article>
+
+</div>
+</div>
+
+<footer class="jlpt-footer">
+    <div class="footer-links">
+      |   <a href="#">政策張WEB</a> | 
+        <a href="#">政策保密</a> | 
+        <a href="#">初図張WEB</a> | 
+        <a href="#">名目連結</a>| 
+    </div>
+
+    <div class="footer-desc">
+       <ruby> 張㖠𪜀張正式𧵑期試打價能力㗂越, 得財助𤳄院翰林院科学社会越南和協会発展邦交越南。<rt>Trang này là trang chính thức của kỳ thi đánh giá năng lực tiếng việt được tài trợ bởi hàn lâm viện khoa học xã hội và hiệp hội phát triển bang giao việt nam</rt></ruby>
+    </div>
+
+    <div class="footer-logos">
+        <div class="org">
+            <img src="../pik/logo2.png">
+        </div>
+        <div class="org">
+            <img src="../pik/logo4.png">
+        </div>
+    </div>
+
+    <div class="copyright">
+        Copyright © 2012 Vietnam Association for Foreign Affairs Development / Vietnam Academy of Social Sciences
+    </div>
+</footer>
+
+</body>
+</html>
